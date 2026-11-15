@@ -113,6 +113,7 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
 
     Route::get('/settings', [AdminController::class, 'settings'])->name('settings');
     Route::post('/settings', [AdminController::class, 'updateSettings'])->name('settings.update');
+    Route::post('/settings/test-deepseek', [AdminController::class, 'testDeepSeek'])->name('settings.test-deepseek');
     Route::post('/settings/test-gemini', [AdminController::class, 'testGemini'])->name('settings.test-gemini');
     Route::post('/settings/test-r2', [AdminController::class, 'testR2'])->name('settings.test-r2');
     Route::get('/settings/r2/stats', [AdminController::class, 'r2Stats'])->name('settings.r2.stats');

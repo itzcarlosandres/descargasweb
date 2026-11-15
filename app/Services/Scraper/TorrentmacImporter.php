@@ -6,6 +6,7 @@ use App\Models\Application;
 use App\Models\ApplicationImage;
 use App\Models\Category;
 use App\Models\Setting;
+use App\Services\AI\ContentGeneratorService;
 use App\Services\AI\GeminiService;
 use App\Services\Scraper\Traits\AppResolverTrait;
 use App\Services\Storage\CloudflareR2Service;
@@ -23,10 +24,12 @@ class TorrentmacImporter
         protected TorrentmacParser $parser,
         protected GeminiService $geminiService,
         protected ?CloudflareR2Service $r2Service = null,
-        protected ?TorrentStorageService $torrentStorage = null
+        protected ?TorrentStorageService $torrentStorage = null,
+        protected ?ContentGeneratorService $aiContentGenerator = null
     ) {
         $this->r2Service = $this->r2Service ?? app(CloudflareR2Service::class);
         $this->torrentStorage = $this->torrentStorage ?? app(TorrentStorageService::class);
+        $this->aiContentGenerator = $this->aiContentGenerator ?? app(ContentGeneratorService::class);
     }
 
     protected ?string $explicitDisk = null;
@@ -281,9 +284,9 @@ class TorrentmacImporter
         if ($hasExistingEnrichedContent) {
             $description = $existing->description;
             $features = $existing->features;
-        } elseif ($this->geminiService->isEnabled()) {
+        } elseif ($this->aiContentGenerator->isEnabled()) {
             try {
-                $aiContent = $this->geminiService->generateAppContent(
+                $aiContent = $this->aiContentGenerator->generateAppContent(
                     name: $appData['clean_name'] ?: $appData['name'],
                     category: $category->name,
                     version: $appData['version'] ?? null,

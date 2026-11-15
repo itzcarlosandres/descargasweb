@@ -35,6 +35,13 @@
             .replace('{site_name}', brand)
             .replace('{category}', 'Audio & Music');
     },
+    aiProvider: '{{ old('ai_provider', $settings['ai_provider'] ?? 'gemini') }}',
+    deepseekApiKey: '{{ old('deepseek_api_key', $settings['deepseek_api_key'] ?? '') }}',
+    deepseekModel: '{{ old('deepseek_model', $settings['deepseek_model'] ?? 'deepseek-chat') }}',
+    showDeepseekKey: false,
+    testingDeepseek: false,
+    testDeepseekResult: null,
+
     geminiApiKey: '{{ old('gemini_api_key', $settings['gemini_api_key'] ?? '') }}',
     geminiModel: '{{ old('gemini_model', $settings['gemini_model'] ?? 'gemini-2.5-flash') }}',
     showApiKey: false,
@@ -207,6 +214,34 @@
             this.testDiscordResult = { success: false, message: 'Error de red: ' + e.message };
         } finally {
             this.testingDiscord = false;
+        }
+    },
+
+    async testDeepSeekConnection() {
+        if (!this.deepseekApiKey) {
+            this.testDeepseekResult = { success: false, message: 'Introduce una API Key de DeepSeek antes de probar la conexión.' };
+            return;
+        }
+        this.testingDeepseek = true;
+        this.testDeepseekResult = null;
+        try {
+            const res = await fetch('{{ route('admin.settings.test-deepseek') }}', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                },
+                body: JSON.stringify({
+                    api_key: this.deepseekApiKey,
+                    model: this.deepseekModel
+                })
+            });
+            const data = await res.json();
+            this.testDeepseekResult = data;
+        } catch (e) {
+            this.testDeepseekResult = { success: false, message: 'Error de red al conectar: ' + e.message };
+        } finally {
+            this.testingDeepseek = false;
         }
     },
 
@@ -532,7 +567,7 @@
                 <svg class="w-4 h-4 shrink-0 transition-colors" :class="tab === 'gemini' ? 'text-fuchsia-400' : 'text-[#8C847A] group-hover:text-white'" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456z"/>
                 </svg>
-                <span>IA Gemini 2.5</span>
+                <span>IA (DeepSeek / Gemini)</span>
             </button>
 
             <button type="button" @click="tab = 'storage'"
@@ -1139,15 +1174,15 @@
             </div>
         </div>
 
-        <!-- TAB 4: IA GEMINI 2.5 -->
+        <!-- TAB 4: IA (DEEPSEEK & GEMINI) -->
         <div x-show="tab === 'gemini'" class="space-y-6">
             <!-- Header Explanatory Card -->
             <div class="relative overflow-hidden bg-gradient-to-br from-[#1C1712] via-[#14110E] to-[#120F0D] border border-primary/30 rounded-2xl p-6 shadow-2xl">
                 <div class="absolute -top-12 -right-12 w-48 h-48 bg-primary/10 rounded-full blur-3xl pointer-events-none"></div>
                 <div class="flex flex-col md:flex-row md:items-center justify-between gap-5 relative z-10">
                     <div class="flex items-start gap-4">
-                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-primary to-[#EA580C] p-0.5 shadow-lg shadow-primary/20 shrink-0">
-                            <div class="w-full h-full bg-[#120F0D] rounded-[14px] flex items-center justify-center text-primary">
+                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-500 via-indigo-600 to-primary p-0.5 shadow-lg shadow-blue-500/20 shrink-0">
+                            <div class="w-full h-full bg-[#120F0D] rounded-[14px] flex items-center justify-center text-blue-400">
                                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
                                 </svg>
@@ -1155,134 +1190,240 @@
                         </div>
                         <div class="space-y-1">
                             <div class="flex items-center gap-2">
-                                <h3 class="text-base font-bold text-white tracking-tight">Motor de Redacción Google Gemini 2.5</h3>
-                                <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-primary/20 text-primary border border-primary/30 uppercase">IA Editorial</span>
+                                <h3 class="text-base font-bold text-white tracking-tight">Motores de Redacción IA (DeepSeek &amp; Gemini)</h3>
+                                <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-blue-500/20 text-blue-400 border border-blue-500/30 uppercase">IA Editorial</span>
                             </div>
                             <p class="text-xs text-[#A8A199] max-w-2xl leading-relaxed">
-                                Redacta automáticamente descripciones concisas en <strong class="text-white">inglés nativo</strong> de <strong class="text-white">~4 renglones</strong> (50-65 palabras) con <strong class="text-white">enlaces SEO internos a su categoría</strong> y genera <strong class="text-white">7 características clave</strong> formateadas para los bullets brillantes naranjas.
+                                Redacta automáticamente descripciones únicas en <strong class="text-white">inglés nativo</strong> con <strong class="text-white">enlaces SEO internos a su categoría</strong> y genera características clave formateadas para los bullets brillantes. Puedes elegir entre <strong class="text-blue-400">DeepSeek</strong> o <strong class="text-primary">Google Gemini</strong>.
                             </p>
                         </div>
                     </div>
 
-                    <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer"
-                       class="px-4 py-2 rounded-xl bg-[#221C16] hover:bg-[#2A231C] border border-[#3A3025] hover:border-primary/50 text-[#C4BDB5] hover:text-white text-xs font-semibold flex items-center gap-2 transition-all shrink-0">
-                        <svg class="w-4 h-4 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
-                        </svg>
-                        <span>Obtener API Key Gratis</span>
-                    </a>
+                    <div class="flex flex-wrap items-center gap-2 shrink-0">
+                        <a href="https://platform.deepseek.com/api_keys" target="_blank" rel="noopener noreferrer"
+                           class="px-3.5 py-2 rounded-xl bg-[#172033] hover:bg-[#1E293B] border border-blue-500/40 text-blue-300 hover:text-white text-xs font-semibold flex items-center gap-1.5 transition-all">
+                            <span>🔑 API DeepSeek</span>
+                        </a>
+                        <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer"
+                           class="px-3.5 py-2 rounded-xl bg-[#221C16] hover:bg-[#2A231C] border border-[#3A3025] hover:border-primary/50 text-[#C4BDB5] hover:text-white text-xs font-semibold flex items-center gap-1.5 transition-all">
+                            <span>🔑 API Gemini</span>
+                        </a>
+                    </div>
                 </div>
             </div>
 
-            <!-- Configuration Form Fields -->
+            <!-- Provider Selection Tabs / Selector -->
             <div class="bg-[#14110E] border border-[#2B241C] rounded-2xl p-6 space-y-6 shadow-xl">
-                <!-- API Key Input with Eye Toggle & Live Test -->
                 <div>
-                    <label class="block text-xs font-bold text-[#A8A199] uppercase tracking-wider mb-2 flex items-center justify-between">
-                        <span>Google Gemini API Key</span>
-                        <span class="text-[11px] text-[#736B63] normal-case">Guardada de forma segura en la base de datos</span>
-                    </label>
-                    <div class="relative flex items-center">
-                        <input :type="showApiKey ? 'text' : 'password'"
-                               name="gemini_api_key"
-                               x-model="geminiApiKey"
-                               class="w-full bg-[#12100E] border border-[#2B241C] focus:border-primary rounded-xl pl-4 pr-24 py-3 text-sm text-white placeholder-[#6E675E] focus:outline-none transition-colors font-mono"
-                               placeholder="AIzaSy...">
-                        
-                        <div class="absolute right-2 flex items-center gap-1.5">
-                            <button type="button" @click="showApiKey = !showApiKey"
-                                    class="p-1.5 rounded-lg text-[#8C847A] hover:text-white hover:bg-[#1E1914] transition-colors"
-                                    title="Mostrar/Ocultar clave">
-                                <svg x-show="!showApiKey" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
-                                </svg>
-                                <svg x-show="showApiKey" x-cloak class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l18 18"/>
-                                </svg>
-                            </button>
-                            
-                            <button type="button" @click="testGeminiConnection()"
-                                    :disabled="testingGemini"
-                                    class="px-3 py-1.5 rounded-lg bg-primary/20 hover:bg-primary/30 border border-primary/40 text-primary text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer disabled:opacity-50">
-                                <svg x-show="testingGemini" class="w-3.5 h-3.5 animate-spin" fill="none" viewBox="0 0 24 24">
-                                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
-                                </svg>
-                                <span x-text="testingGemini ? 'Probando...' : 'Probar'"></span>
-                            </button>
-                        </div>
-                    </div>
+                    <label class="block text-xs font-bold text-[#A8A199] uppercase tracking-wider mb-3">Proveedor de IA Activo para el Scraper</label>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <label class="relative flex items-center gap-3.5 p-4 rounded-xl border cursor-pointer transition-all"
+                               :class="aiProvider === 'deepseek' ? 'bg-blue-500/10 border-blue-500/50 shadow-sm shadow-blue-500/10' : 'bg-[#12100E] border-[#2B241C] hover:border-[#3E342A]'">
+                            <input type="radio" name="ai_provider" value="deepseek" x-model="aiProvider" class="w-4 h-4 text-blue-500 focus:ring-0">
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-sm font-bold text-white">DeepSeek</span>
+                                    <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-blue-500/20 text-blue-400">RECOMENDADO</span>
+                                </div>
+                                <p class="text-xs text-[#8C847A] mt-0.5">Ultra humano, redacción fluida y costos mínimos (deepseek-chat V3).</p>
+                            </div>
+                        </label>
 
-                    <!-- Live Connection Test Feedback -->
-                    <div x-show="testGeminiResult" x-cloak class="mt-3">
-                        <div :class="testGeminiResult?.success ? 'bg-success/15 border-success/30 text-success' : 'bg-danger/15 border-danger/30 text-danger'"
-                             class="p-3 rounded-xl border text-xs flex items-center gap-2.5">
-                            <span class="w-2 h-2 rounded-full shrink-0" :class="testGeminiResult?.success ? 'bg-success' : 'bg-danger'"></span>
-                            <span class="font-medium" x-text="testGeminiResult?.message"></span>
-                        </div>
+                        <label class="relative flex items-center gap-3.5 p-4 rounded-xl border cursor-pointer transition-all"
+                               :class="aiProvider === 'gemini' ? 'bg-primary/10 border-primary/50 shadow-sm shadow-primary/10' : 'bg-[#12100E] border-[#2B241C] hover:border-[#3E342A]'">
+                            <input type="radio" name="ai_provider" value="gemini" x-model="aiProvider" class="w-4 h-4 text-primary focus:ring-0">
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-sm font-bold text-white">Google Gemini</span>
+                                    <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-primary/20 text-primary">GOOGLE</span>
+                                </div>
+                                <p class="text-xs text-[#8C847A] mt-0.5">Ultrarrápido y con tier gratuito en AI Studio (gemini-2.5-flash).</p>
+                            </div>
+                        </label>
                     </div>
                 </div>
 
-                <!-- Model Selection & Automation Toggle -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2">
+                <!-- DeepSeek Section (shown if deepseek is active or just as configuration) -->
+                <div class="pt-4 border-t border-[#241E18] space-y-4" :class="aiProvider === 'deepseek' ? 'opacity-100' : 'opacity-80'">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-blue-400"></span>
+                            <h4 class="text-sm font-bold text-white uppercase tracking-wider">Configuración DeepSeek</h4>
+                        </div>
+                        <span x-show="aiProvider === 'deepseek'" class="text-[11px] font-mono text-blue-400 font-bold">● MOTOR PRINCIPAL</span>
+                    </div>
+
+                    <!-- DeepSeek API Key -->
+                    <div>
+                        <label class="block text-xs font-bold text-[#A8A199] uppercase tracking-wider mb-2 flex items-center justify-between">
+                            <span>DeepSeek API Key</span>
+                            <span class="text-[11px] text-[#736B63] normal-case">Desde platform.deepseek.com</span>
+                        </label>
+                        <div class="relative flex items-center">
+                            <input :type="showDeepseekKey ? 'text' : 'password'"
+                                   name="deepseek_api_key"
+                                   x-model="deepseekApiKey"
+                                   class="w-full bg-[#12100E] border border-[#2B241C] focus:border-blue-500 rounded-xl pl-4 pr-24 py-3 text-sm text-white placeholder-[#6E675E] focus:outline-none transition-colors font-mono"
+                                   placeholder="sk-...">
+                            
+                            <div class="absolute right-2 flex items-center gap-1.5">
+                                <button type="button" @click="showDeepseekKey = !showDeepseekKey"
+                                        class="p-1.5 rounded-lg text-[#8C847A] hover:text-white hover:bg-[#1E1914] transition-colors"
+                                        title="Mostrar/Ocultar clave">
+                                    <svg x-show="!showDeepseekKey" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                                    </svg>
+                                    <svg x-show="showDeepseekKey" x-cloak class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l18 18"/>
+                                    </svg>
+                                </button>
+                                
+                                <button type="button" @click="testDeepSeekConnection()"
+                                        :disabled="testingDeepseek"
+                                        class="px-3 py-1.5 rounded-lg bg-blue-500/20 hover:bg-blue-500/30 border border-blue-500/40 text-blue-400 text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer disabled:opacity-50">
+                                    <svg x-show="testingDeepseek" class="w-3.5 h-3.5 animate-spin" fill="none" viewBox="0 0 24 24">
+                                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+                                    </svg>
+                                    <span x-text="testingDeepseek ? 'Probando...' : 'Probar'"></span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Live Connection Test Feedback for DeepSeek -->
+                        <div x-show="testDeepseekResult" x-cloak class="mt-3">
+                            <div :class="testDeepseekResult?.success ? 'bg-success/15 border-success/30 text-success' : 'bg-danger/15 border-danger/30 text-danger'"
+                                 class="p-3 rounded-xl border text-xs flex items-center gap-2.5">
+                                <span class="w-2 h-2 rounded-full shrink-0" :class="testDeepseekResult?.success ? 'bg-success' : 'bg-danger'"></span>
+                                <span class="font-medium" x-text="testDeepseekResult?.message"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- DeepSeek Model -->
+                    <div>
+                        <label class="block text-xs font-bold text-[#A8A199] uppercase tracking-wider mb-2">Modelo de DeepSeek</label>
+                        <select name="deepseek_model" x-model="deepseekModel"
+                                class="w-full bg-[#12100E] border border-[#2B241C] focus:border-blue-500 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none transition-colors">
+                            <option value="deepseek-chat">deepseek-chat (V3 - Recomendado: Ultrarrápido, económico &amp; excelente redacción)</option>
+                            <option value="deepseek-reasoner">deepseek-reasoner (R1 - Razonamiento profundo)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Gemini Section -->
+                <div class="pt-5 border-t border-[#241E18] space-y-4" :class="aiProvider === 'gemini' ? 'opacity-100' : 'opacity-80'">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-primary"></span>
+                            <h4 class="text-sm font-bold text-white uppercase tracking-wider">Configuración Google Gemini</h4>
+                        </div>
+                        <span x-show="aiProvider === 'gemini'" class="text-[11px] font-mono text-primary font-bold">● MOTOR PRINCIPAL</span>
+                    </div>
+
+                    <!-- API Key Input with Eye Toggle & Live Test -->
+                    <div>
+                        <label class="block text-xs font-bold text-[#A8A199] uppercase tracking-wider mb-2 flex items-center justify-between">
+                            <span>Google Gemini API Key</span>
+                            <span class="text-[11px] text-[#736B63] normal-case">Desde aistudio.google.com</span>
+                        </label>
+                        <div class="relative flex items-center">
+                            <input :type="showApiKey ? 'text' : 'password'"
+                                   name="gemini_api_key"
+                                   x-model="geminiApiKey"
+                                   class="w-full bg-[#12100E] border border-[#2B241C] focus:border-primary rounded-xl pl-4 pr-24 py-3 text-sm text-white placeholder-[#6E675E] focus:outline-none transition-colors font-mono"
+                                   placeholder="AIzaSy...">
+                            
+                            <div class="absolute right-2 flex items-center gap-1.5">
+                                <button type="button" @click="showApiKey = !showApiKey"
+                                        class="p-1.5 rounded-lg text-[#8C847A] hover:text-white hover:bg-[#1E1914] transition-colors"
+                                        title="Mostrar/Ocultar clave">
+                                    <svg x-show="!showApiKey" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                                    </svg>
+                                    <svg x-show="showApiKey" x-cloak class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l18 18"/>
+                                    </svg>
+                                </button>
+                                
+                                <button type="button" @click="testGeminiConnection()"
+                                        :disabled="testingGemini"
+                                        class="px-3 py-1.5 rounded-lg bg-primary/20 hover:bg-primary/30 border border-primary/40 text-primary text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer disabled:opacity-50">
+                                    <svg x-show="testingGemini" class="w-3.5 h-3.5 animate-spin" fill="none" viewBox="0 0 24 24">
+                                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+                                    </svg>
+                                    <span x-text="testingGemini ? 'Probando...' : 'Probar'"></span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Live Connection Test Feedback -->
+                        <div x-show="testGeminiResult" x-cloak class="mt-3">
+                            <div :class="testGeminiResult?.success ? 'bg-success/15 border-success/30 text-success' : 'bg-danger/15 border-danger/30 text-danger'"
+                                 class="p-3 rounded-xl border text-xs flex items-center gap-2.5">
+                                <span class="w-2 h-2 rounded-full shrink-0" :class="testGeminiResult?.success ? 'bg-success' : 'bg-danger'"></span>
+                                <span class="font-medium" x-text="testGeminiResult?.message"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Gemini Model -->
                     <div>
                         <label class="block text-xs font-bold text-[#A8A199] uppercase tracking-wider mb-2">Modelo de Gemini</label>
                         <select name="gemini_model" x-model="geminiModel"
-                                class="w-full bg-[#12100E] border border-[#2B241C] focus:border-primary rounded-xl px-4 py-3 text-sm text-white focus:outline-none transition-colors">
-                            <option value="gemini-2.5-flash">gemini-2.5-flash (Recomendado - Ultrarrápido & Económico)</option>
-                            <option value="gemini-2.5-pro">gemini-2.5-pro (Máximo razonamiento & Calidad editorial)</option>
+                                class="w-full bg-[#12100E] border border-[#2B241C] focus:border-primary rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none transition-colors">
+                            <option value="gemini-2.5-flash">gemini-2.5-flash (Recomendado - Ultrarrápido &amp; Económico)</option>
+                            <option value="gemini-2.5-pro">gemini-2.5-pro (Máximo razonamiento &amp; Calidad editorial)</option>
                             <option value="gemini-2.0-flash">gemini-2.0-flash (Alternativa estable)</option>
                         </select>
-                        <p class="text-[11px] text-[#736B63] mt-1.5">
-                            <code>gemini-2.5-flash</code> es el modelo recomendado por Google para redacción de contenido a gran escala con latencia mínima.
-                        </p>
-                    </div>
-
-                    <div>
-                        <label class="block text-xs font-bold text-[#A8A199] uppercase tracking-wider mb-2">Generación Automática en Scraper</label>
-                        <div class="flex items-center justify-between p-3.5 bg-[#12100E] border border-[#2B241C] rounded-xl">
-                            <div>
-                                <span class="text-sm font-semibold text-white block">Auto-generar al importar</span>
-                                <span class="text-[11px] text-[#736B63]">Aplica IA a cada app importada en el catálogo</span>
-                            </div>
-                            <label class="relative inline-flex items-center cursor-pointer">
-                                <input type="hidden" name="gemini_auto_generate" value="0">
-                                <input type="checkbox" name="gemini_auto_generate" value="1"
-                                       {{ ($settings['gemini_auto_generate'] ?? '1') == '1' ? 'checked' : '' }}
-                                       class="sr-only peer">
-                                <div class="w-11 h-6 bg-[#262019] peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
-                            </label>
-                        </div>
                     </div>
                 </div>
 
-                <!-- Word Count & Features Controls -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2 border-t border-[#241E18]">
-                    <div>
-                        <label class="block text-xs font-bold text-[#A8A199] uppercase tracking-wider mb-2 flex items-center justify-between">
-                            <span>Longitud Objetivo de Descripción</span>
-                            <span class="text-primary font-mono font-bold">~4 renglones (50-65 palabras)</span>
+                <!-- Common Settings: Automation, Word Count & Features -->
+                <div class="pt-5 border-t border-[#241E18] space-y-5">
+                    <div class="flex items-center justify-between p-3.5 bg-[#12100E] border border-[#2B241C] rounded-xl">
+                        <div>
+                            <span class="text-sm font-semibold text-white block">Auto-generar con IA al importar en Scraper</span>
+                            <span class="text-[11px] text-[#736B63]">Aplica el motor activo (DeepSeek o Gemini) a cada app importada</span>
+                        </div>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="hidden" name="gemini_auto_generate" value="0">
+                            <input type="checkbox" name="gemini_auto_generate" value="1"
+                                   {{ ($settings['gemini_auto_generate'] ?? '1') == '1' ? 'checked' : '' }}
+                                   class="sr-only peer">
+                            <div class="w-11 h-6 bg-[#262019] peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
                         </label>
-                        <input type="number" name="gemini_target_words" min="30" max="300"
-                               value="{{ $settings['gemini_target_words'] ?? '60' }}"
-                               class="w-full bg-[#12100E] border border-[#2B241C] focus:border-primary rounded-xl px-4 py-2.5 text-sm text-white placeholder-[#6E675E] focus:outline-none transition-colors">
-                        <p class="text-[11px] text-[#736B63] mt-1.5">
-                            Genera estrictamente 1 párrafo conciso de 3 a 4 renglones con hipervínculos SEO internos automáticos hacia su categoría.
-                        </p>
                     </div>
 
-                    <div>
-                        <label class="block text-xs font-bold text-[#A8A199] uppercase tracking-wider mb-2 flex items-center justify-between">
-                            <span>Cantidad de Características (Features)</span>
-                            <span class="text-primary font-mono font-bold">7 viñetas</span>
-                        </label>
-                        <input type="number" name="gemini_features_count" min="3" max="15"
-                               value="{{ $settings['gemini_features_count'] ?? '7' }}"
-                               class="w-full bg-[#12100E] border border-[#2B241C] focus:border-primary rounded-xl px-4 py-2.5 text-sm text-white placeholder-[#6E675E] focus:outline-none transition-colors">
-                        <p class="text-[11px] text-[#736B63] mt-1.5">
-                            Genera exactamente 7 viñetas con formato <code>&lt;li&gt;&lt;strong&gt;Título:&lt;/strong&gt; Descripción&lt;/li&gt;</code> para lucir con los bullets brillantes.
-                        </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2">
+                        <div>
+                            <label class="block text-xs font-bold text-[#A8A199] uppercase tracking-wider mb-2 flex items-center justify-between">
+                                <span>Longitud Objetivo de Descripción</span>
+                                <span class="text-primary font-mono font-bold">Palabras (aprox)</span>
+                            </label>
+                            <input type="number" name="gemini_target_words" min="30" max="500"
+                                   value="{{ $settings['gemini_target_words'] ?? '60' }}"
+                                   class="w-full bg-[#12100E] border border-[#2B241C] focus:border-primary rounded-xl px-4 py-2.5 text-sm text-white placeholder-[#6E675E] focus:outline-none transition-colors">
+                            <p class="text-[11px] text-[#736B63] mt-1.5">
+                                Genera un párrafo fluido con hipervínculos SEO internos automáticos hacia su categoría.
+                            </p>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-[#A8A199] uppercase tracking-wider mb-2 flex items-center justify-between">
+                                <span>Cantidad de Características (Features)</span>
+                                <span class="text-primary font-mono font-bold">Viñetas</span>
+                            </label>
+                            <input type="number" name="gemini_features_count" min="3" max="15"
+                                   value="{{ $settings['gemini_features_count'] ?? '7' }}"
+                                   class="w-full bg-[#12100E] border border-[#2B241C] focus:border-primary rounded-xl px-4 py-2.5 text-sm text-white placeholder-[#6E675E] focus:outline-none transition-colors">
+                            <p class="text-[11px] text-[#736B63] mt-1.5">
+                                Genera viñetas con formato <code>&lt;li&gt;&lt;strong&gt;Título:&lt;/strong&gt; Descripción&lt;/li&gt;</code> para lucir con los bullets brillantes.
+                            </p>
+                        </div>
                     </div>
                 </div>
             </div>

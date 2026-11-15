@@ -528,6 +528,9 @@ class AdminController extends Controller
             'facebook_url' => 'nullable|string|max:255',
             'instagram_url' => 'nullable|string|max:255',
             'discord_url' => 'nullable|string|max:255',
+            'ai_provider' => 'nullable|string|in:deepseek,gemini',
+            'deepseek_api_key' => 'nullable|string|max:255',
+            'deepseek_model' => 'nullable|string|in:deepseek-chat,deepseek-reasoner',
             'gemini_api_key' => 'nullable|string|max:255',
             'gemini_model' => 'nullable|string|in:gemini-2.5-flash,gemini-2.5-pro,gemini-2.0-flash',
             'gemini_auto_generate' => 'nullable|string|in:0,1',
@@ -645,7 +648,16 @@ class AdminController extends Controller
             Setting::set('discord_url', $validated['discord_url'] ?? null, 'general');
         }
 
-        // Gemini AI Settings
+        // AI Settings (DeepSeek & Gemini)
+        if ($request->has('ai_provider')) {
+            Setting::set('ai_provider', $validated['ai_provider'] ?? 'gemini', 'ai');
+        }
+        if ($request->has('deepseek_api_key')) {
+            Setting::set('deepseek_api_key', $validated['deepseek_api_key'] ?? '', 'ai');
+        }
+        if ($request->has('deepseek_model')) {
+            Setting::set('deepseek_model', $validated['deepseek_model'] ?? 'deepseek-chat', 'ai');
+        }
         if ($request->has('gemini_api_key')) {
             Setting::set('gemini_api_key', $validated['gemini_api_key'] ?? '', 'ai');
         }
@@ -741,6 +753,19 @@ class AdminController extends Controller
             : route('admin.settings');
 
         return redirect($redirectUrl)->with('success', 'Configuración guardada exitosamente.');
+    }
+
+    /**
+     * Test DeepSeek API connection
+     */
+    public function testDeepSeek(Request $request, \App\Services\AI\DeepSeekService $deepSeekService): JsonResponse
+    {
+        $apiKey = $request->input('api_key');
+        $model = $request->input('model');
+
+        $result = $deepSeekService->testConnection($apiKey, $model);
+
+        return response()->json($result);
     }
 
     /**
@@ -911,11 +936,11 @@ class AdminController extends Controller
     }
 
     /**
-     * Regenerate Application description and 7 features using Gemini 2.5 AI
+     * Regenerate Application description and 7 features using active AI (DeepSeek or Gemini)
      */
-    public function generateAiContent(Application $application, GeminiService $geminiService): JsonResponse
+    public function generateAiContent(Application $application, \App\Services\AI\ContentGeneratorService $aiGenerator): JsonResponse
     {
-        $content = $geminiService->generateAppContent(
+        $content = $aiGenerator->generateAppContent(
             name: $application->name,
             category: $application->category?->name,
             version: $application->version,
@@ -927,7 +952,7 @@ class AdminController extends Controller
         if (! $content) {
             return response()->json([
                 'success' => false,
-                'message' => 'No se pudo generar el contenido con Gemini AI. Verifica tu clave API y cuota en Configuración.',
+                'message' => 'No se pudo generar el contenido con el motor de IA activo. Verifica tus credenciales (DeepSeek o Gemini) en Configuración.',
             ], 422);
         }
 

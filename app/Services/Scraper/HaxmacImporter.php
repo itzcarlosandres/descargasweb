@@ -7,6 +7,7 @@ use App\Models\ApplicationImage;
 use App\Models\ApplicationVersion;
 use App\Models\Category;
 use App\Models\Setting;
+use App\Services\AI\ContentGeneratorService;
 use App\Services\AI\GeminiService;
 use App\Services\Scraper\Traits\AppResolverTrait;
 use Illuminate\Support\Facades\Log;
@@ -18,13 +19,16 @@ class HaxmacImporter
     use AppResolverTrait;
 
     protected GeminiService $geminiService;
+    protected ContentGeneratorService $aiContentGenerator;
 
     public function __construct(
         protected HaxmacClient $client,
         protected HaxmacParser $parser,
-        ?GeminiService $geminiService = null
+        ?GeminiService $geminiService = null,
+        ?ContentGeneratorService $aiContentGenerator = null
     ) {
         $this->geminiService = $geminiService ?? app(GeminiService::class);
+        $this->aiContentGenerator = $aiContentGenerator ?? app(ContentGeneratorService::class);
     }
 
     /**
@@ -438,9 +442,9 @@ class HaxmacImporter
         if ($hasExistingEnrichedContent) {
             $description = $existing->description;
             $features = $existing->features;
-        } elseif ($this->geminiService->isEnabled()) {
+        } elseif ($this->aiContentGenerator->isEnabled()) {
             try {
-                $aiContent = $this->geminiService->generateAppContent(
+                $aiContent = $this->aiContentGenerator->generateAppContent(
                     name: $appData['name'],
                     category: $category->name ?? $appData['category_name'],
                     version: $appData['version'] ?? null,
