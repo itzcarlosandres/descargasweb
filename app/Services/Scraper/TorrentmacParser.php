@@ -207,8 +207,8 @@ class TorrentmacParser
 
         // 11. Extract Description / Content
         $rawDescription = '';
-        if ($crawler->filter('.entry-content, section.entry-content')->count() > 0) {
-            $contentNode = $crawler->filter('.entry-content, section.entry-content')->first();
+        if ($crawler->filter('.tm-entry-content-wrap, .entry-content, section.entry-content')->count() > 0) {
+            $contentNode = $crawler->filter('.tm-entry-content-wrap, .entry-content, section.entry-content')->first();
             $rawDescription = $this->cleanHtmlContent($contentNode->html());
         }
 

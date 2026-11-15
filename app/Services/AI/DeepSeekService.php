@@ -209,12 +209,12 @@ PROMPT;
                     ['role' => 'user', 'content' => $userPrompt],
                 ],
                 'temperature' => 0.4,
-                'max_tokens' => 1200,
+                'max_tokens' => 4096,
             ];
 
             // First try with response_format json_object
             $response = Http::withoutVerifying()
-                ->timeout(50)
+                ->timeout(60)
                 ->withHeaders([
                     'Authorization' => "Bearer {$apiKey}",
                     'Content-Type' => 'application/json',
@@ -227,7 +227,7 @@ PROMPT;
             if (! $response->successful() && $response->status() === 400) {
                 Log::info("DeepSeekService: 400 response with json_object format for '{$name}', retrying without response_format...");
                 $response = Http::withoutVerifying()
-                    ->timeout(50)
+                    ->timeout(60)
                     ->withHeaders([
                         'Authorization' => "Bearer {$apiKey}",
                         'Content-Type' => 'application/json',
