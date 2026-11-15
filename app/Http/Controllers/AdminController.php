@@ -531,8 +531,9 @@ class AdminController extends Controller
             'instagram_url' => 'nullable|string|max:255',
             'discord_url' => 'nullable|string|max:255',
             'ai_provider' => 'nullable|string|in:deepseek,gemini',
-            'deepseek_api_key' => 'nullable|string|max:255',
-            'deepseek_model' => 'nullable|string|in:deepseek-chat,deepseek-reasoner',
+            'deepseek_api_key' => 'nullable|string|max:500',
+            'deepseek_model' => 'nullable|string|max:100',
+            'deepseek_base_url' => 'nullable|string|max:500',
             'gemini_api_key' => 'nullable|string|max:255',
             'gemini_model' => 'nullable|string|in:gemini-2.5-flash,gemini-2.5-pro,gemini-2.0-flash',
             'gemini_auto_generate' => 'nullable|string|in:0,1',
@@ -658,7 +659,10 @@ class AdminController extends Controller
             Setting::set('deepseek_api_key', $validated['deepseek_api_key'] ?? '', 'ai');
         }
         if ($request->has('deepseek_model')) {
-            Setting::set('deepseek_model', $validated['deepseek_model'] ?? 'deepseek-chat', 'ai');
+            Setting::set('deepseek_model', $validated['deepseek_model'] ?? 'deepseek-flash', 'ai');
+        }
+        if ($request->has('deepseek_base_url')) {
+            Setting::set('deepseek_base_url', $validated['deepseek_base_url'] ?? '', 'ai');
         }
         if ($request->has('gemini_api_key')) {
             Setting::set('gemini_api_key', $validated['gemini_api_key'] ?? '', 'ai');
@@ -764,8 +768,9 @@ class AdminController extends Controller
     {
         $apiKey = $request->input('api_key');
         $model = $request->input('model');
+        $baseUrl = $request->input('base_url');
 
-        $result = $deepSeekService->testConnection($apiKey, $model);
+        $result = $deepSeekService->testConnection($apiKey, $model, $baseUrl);
 
         return response()->json($result);
     }

@@ -37,7 +37,8 @@
     },
     aiProvider: '{{ old('ai_provider', $settings['ai_provider'] ?? 'gemini') }}',
     deepseekApiKey: '{{ old('deepseek_api_key', $settings['deepseek_api_key'] ?? '') }}',
-    deepseekModel: '{{ old('deepseek_model', $settings['deepseek_model'] ?? 'deepseek-chat') }}',
+    deepseekModel: '{{ old('deepseek_model', $settings['deepseek_model'] ?? 'deepseek-flash') }}',
+    deepseekBaseUrl: '{{ old('deepseek_base_url', $settings['deepseek_base_url'] ?? '') }}',
     showDeepseekKey: false,
     testingDeepseek: false,
     testDeepseekResult: null,
@@ -233,7 +234,8 @@
                 },
                 body: JSON.stringify({
                     api_key: this.deepseekApiKey,
-                    model: this.deepseekModel
+                    model: this.deepseekModel,
+                    base_url: this.deepseekBaseUrl
                 })
             });
             const data = await res.json();
@@ -1306,9 +1308,31 @@
                         <label class="block text-xs font-bold text-[#A8A199] uppercase tracking-wider mb-2">Modelo de DeepSeek</label>
                         <select name="deepseek_model" x-model="deepseekModel"
                                 class="w-full bg-[#12100E] border border-[#2B241C] focus:border-blue-500 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none transition-colors">
-                            <option value="deepseek-chat">deepseek-chat (V3 - Recomendado: Ultrarrápido, económico &amp; excelente redacción)</option>
-                            <option value="deepseek-reasoner">deepseek-reasoner (R1 - Razonamiento profundo)</option>
+                            <option value="deepseek-flash">deepseek-flash (El más rápido y económico - Recomendado)</option>
+                            <option value="deepseek-v4-pro">deepseek-v4-pro (Modelo Pro - Alta precisión y contexto)</option>
+                            <option value="deepseek-chat">deepseek-chat (DeepSeek V3 Oficial)</option>
+                            <option value="deepseek-reasoner">deepseek-reasoner (DeepSeek R1 Razonamiento)</option>
                         </select>
+                        <div class="mt-2 flex items-center gap-2">
+                            <input type="text"
+                                   x-model="deepseekModel"
+                                   class="w-full bg-[#161310] border border-[#2B241C] focus:border-blue-500 rounded-xl px-3 py-2 text-xs text-white placeholder-[#6E675E] font-mono focus:outline-none"
+                                   placeholder="O escribe/modifica el nombre del modelo personalizado...">
+                        </div>
+                    </div>
+
+                    <!-- Base URL / Endpoint Opcional -->
+                    <div>
+                        <label class="block text-xs font-bold text-[#A8A199] uppercase tracking-wider mb-2 flex items-center justify-between">
+                            <span>Base URL del Endpoint (Opcional)</span>
+                            <span class="text-[11px] text-[#736B63] normal-case">Por defecto: https://api.deepseek.com/chat/completions</span>
+                        </label>
+                        <input type="url"
+                               name="deepseek_base_url"
+                               x-model="deepseekBaseUrl"
+                               class="w-full bg-[#12100E] border border-[#2B241C] focus:border-blue-500 rounded-xl px-4 py-2.5 text-sm text-white placeholder-[#6E675E] focus:outline-none font-mono"
+                               placeholder="https://api.deepseek.com/chat/completions">
+                        <p class="text-[11px] text-[#736B63] mt-1">Si utilizas un gateway, API proxy o proveedor intermediario, ingresa aquí su URL.</p>
                     </div>
                 </div>
 

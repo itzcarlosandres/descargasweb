@@ -9,7 +9,7 @@ use Illuminate\Support\Str;
 
 class DeepSeekService
 {
-    protected string $baseUrl = 'https://api.deepseek.com/chat/completions';
+    protected string $defaultBaseUrl = 'https://api.deepseek.com/chat/completions';
 
     /**
      * Get configured API key from settings.
@@ -22,11 +22,30 @@ class DeepSeekService
     }
 
     /**
-     * Get configured model.
+     * Get configured API base URL / endpoint.
+     */
+    public function getBaseUrl(?string $override = null): string
+    {
+        $custom = ! empty($override) ? $override : Setting::get('deepseek_base_url');
+
+        if (! empty($custom)) {
+            $url = rtrim(trim($custom), '/');
+            if (! str_ends_with($url, '/chat/completions')) {
+                $url .= '/chat/completions';
+            }
+
+            return $url;
+        }
+
+        return $this->defaultBaseUrl;
+    }
+
+    /**
+     * Get configured model (defaults to deepseek-flash as requested).
      */
     public function getModel(): string
     {
-        return Setting::get('deepseek_model', 'deepseek-chat') ?: 'deepseek-chat';
+        return Setting::get('deepseek_model', 'deepseek-flash') ?: 'deepseek-flash';
     }
 
     /**
@@ -44,10 +63,11 @@ class DeepSeekService
      *
      * @return array{success: bool, message: string}
      */
-    public function testConnection(?string $apiKey = null, ?string $model = null): array
+    public function testConnection(?string $apiKey = null, ?string $model = null, ?string $baseUrl = null): array
     {
         $key = $apiKey ? trim($apiKey) : $this->getApiKey();
         $selectedModel = $model ? trim($model) : $this->getModel();
+        $endpoint = $this->getBaseUrl($baseUrl);
 
         if (empty($key)) {
             return [
@@ -58,12 +78,12 @@ class DeepSeekService
 
         try {
             $response = Http::withoutVerifying()
-                ->timeout(20)
+                ->timeout(25)
                 ->withHeaders([
                     'Authorization' => "Bearer {$key}",
                     'Content-Type' => 'application/json',
                 ])
-                ->post($this->baseUrl, [
+                ->post($endpoint, [
                     'model' => $selectedModel,
                     'messages' => [
                         [
@@ -71,7 +91,7 @@ class DeepSeekService
                             'content' => 'Respond with the exact word "CONNECTED" if you can read this.',
                         ],
                     ],
-                    'max_tokens' => 20,
+                    'max_tokens' => 30,
                     'temperature' => 0.1,
                 ]);
 
@@ -85,7 +105,7 @@ class DeepSeekService
                 ];
             }
 
-            $errorMsg = $response->json('error.message') ?? 'HTTP '.$response->status().' '.$response->reason();
+            $errorMsg = $response->json('error.message') ?? $response->body() ?: ('HTTP '.$response->status().' '.$response->reason());
 
             return [
                 'success' => false,
@@ -179,25 +199,42 @@ JSON OUTPUT FORMAT (strictly valid JSON only, no markdown):
 PROMPT;
 
         try {
+            $endpoint = $this->getBaseUrl();
+            $basePayload = [
+                'model' => $model,
+                'messages' => [
+                    ['role' => 'system', 'content' => $systemPrompt],
+                    ['role' => 'user', 'content' => $userPrompt],
+                ],
+                'temperature' => 0.4,
+                'max_tokens' => 1200,
+            ];
+
+            // First try with response_format json_object
             $response = Http::withoutVerifying()
-                ->timeout(45)
+                ->timeout(50)
                 ->withHeaders([
                     'Authorization' => "Bearer {$apiKey}",
                     'Content-Type' => 'application/json',
                 ])
-                ->post($this->baseUrl, [
-                    'model' => $model,
-                    'messages' => [
-                        ['role' => 'system', 'content' => $systemPrompt],
-                        ['role' => 'user', 'content' => $userPrompt],
-                    ],
-                    'temperature' => 0.4,
-                    'max_tokens' => 1200,
+                ->post($endpoint, array_merge($basePayload, [
                     'response_format' => ['type' => 'json_object'],
-                ]);
+                ]));
+
+            // If 400 (many flash models or proxies reject response_format), retry standard
+            if (! $response->successful() && $response->status() === 400) {
+                Log::info("DeepSeekService: 400 response with json_object format for '{$name}', retrying without response_format...");
+                $response = Http::withoutVerifying()
+                    ->timeout(50)
+                    ->withHeaders([
+                        'Authorization' => "Bearer {$apiKey}",
+                        'Content-Type' => 'application/json',
+                    ])
+                    ->post($endpoint, $basePayload);
+            }
 
             if (! $response->successful()) {
-                Log::error("DeepSeek API error for '{$name}': ".$response->body());
+                Log::error("DeepSeek API error for '{$name}' [HTTP {$response->status()}]: ".$response->body());
 
                 return null;
             }
@@ -209,9 +246,13 @@ PROMPT;
                 return null;
             }
 
-            // Strip any accidental markdown fences
-            $cleanJson = preg_replace('/^```(?:json)?\s*/i', '', trim($rawText));
-            $cleanJson = preg_replace('/\s*```$/', '', $cleanJson);
+            // Extract JSON cleanly even if wrapped in markdown fences or prose
+            $cleanJson = trim($rawText);
+            if (preg_match('/```(?:json)?\s*([\s\S]*?)\s*```/i', $cleanJson, $matches)) {
+                $cleanJson = trim($matches[1]);
+            } elseif (preg_match('/\{[\s\S]*\}/', $cleanJson, $matches)) {
+                $cleanJson = trim($matches[0]);
+            }
 
             $data = json_decode($cleanJson, true);
             if (! is_array($data) || empty($data['description'])) {
