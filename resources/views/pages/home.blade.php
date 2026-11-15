@@ -34,10 +34,10 @@
     <div class="container-app pt-3 sm:pt-4 pb-12">
         <section class="home-hero" role="region" aria-label="Discover the best free Mac apps &amp; games">
             <div class="hero-main">
-                <h1 class="text-3xl sm:text-4xl lg:text-[44px] font-extrabold tracking-tight text-white mb-3 leading-tight" style="font-family: 'Bricolage Grotesque', -apple-system, sans-serif !important;">
+                <h1 class="text-3xl sm:text-4xl lg:text-[44px] font-extrabold tracking-tight text-[#1D1D1F] dark:text-white mb-3 leading-tight" style="font-family: 'Bricolage Grotesque', -apple-system, sans-serif !important;">
                     {{ setting('site_tagline', 'Discover the best free Mac apps & games') }}
                 </h1>
-                <p class="text-sm sm:text-base text-[#A1A1A6] mb-6 max-w-xl mx-auto leading-relaxed">
+                <p class="text-sm sm:text-base text-[#515154] dark:text-[#A1A1A6] mb-6 max-w-xl mx-auto leading-relaxed">
                     {{ setting('site_description', 'Curated, fast and safe downloads for macOS — updated daily.') }}
                 </p>
                 <form class="hero-search" role="search" method="get" action="{{ route('search') }}">
@@ -73,16 +73,16 @@
         @if(!empty($newAndUpdated) && $newAndUpdated->isNotEmpty())
         <section class="mb-10" aria-label="New & Updated applications">
             <div class="flex items-center justify-between mb-3.5 px-1">
-                <h2 class="text-[19px] font-bold text-white tracking-tight">
+                <h2 class="text-[19px] font-bold text-[#1D1D1F] dark:text-white tracking-tight">
                     New &amp; Updated
                 </h2>
-                <a href="{{ route('new') }}" class="text-[13px] font-semibold text-sky-400 hover:text-sky-300 transition-colors flex items-center gap-1">
+                <a href="{{ route('new') }}" class="text-[13px] font-semibold text-[#0071E3] dark:text-sky-400 hover:text-[#0077ED] dark:hover:text-sky-300 transition-colors flex items-center gap-1">
                     <span>See all</span>
                     <span class="text-xs">&rsaquo;</span>
                 </a>
             </div>
 
-            <!-- Unified Dark Box Container with 3-column Grid (Haxmac System) -->
+            <!-- Unified Box Container with 3-column Grid (Haxmac System) -->
             <div class="haxmac-box-container">
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-3.5 sm:gap-y-4">
                     @foreach($newAndUpdated as $app)
@@ -97,16 +97,16 @@
         @if(!empty($popularWeek) && $popularWeek->isNotEmpty())
         <section class="mb-10" aria-label="Popular this week leaderboard">
             <div class="flex items-center justify-between mb-3.5 px-1">
-                <h2 class="text-[19px] font-bold text-white tracking-tight">
+                <h2 class="text-[19px] font-bold text-[#1D1D1F] dark:text-white tracking-tight">
                     Popular this week
                 </h2>
-                <a href="{{ route('popular') }}" class="text-[13px] font-semibold text-sky-400 hover:text-sky-300 transition-colors flex items-center gap-1">
+                <a href="{{ route('popular') }}" class="text-[13px] font-semibold text-[#0071E3] dark:text-sky-400 hover:text-[#0077ED] dark:hover:text-sky-300 transition-colors flex items-center gap-1">
                     <span>See all</span>
                     <span class="text-xs">&rsaquo;</span>
                 </a>
             </div>
 
-            <!-- Unified Dark Box Container with 3-column Grid & Numbers 1..6 (Haxmac System) -->
+            <!-- Unified Box Container with 3-column Grid & Numbers 1..6 (Haxmac System) -->
             <div class="haxmac-box-container">
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-3.5 sm:gap-y-4">
                     @foreach($popularWeek as $app)

@@ -409,9 +409,13 @@
         font-weight: 800;
         line-height: 1.15;
         letter-spacing: -0.025em;
-        color: #ffffff;
+        color: #1D1D1F;
         margin: 0 auto 12px;
         text-align: center;
+    }
+
+    .dark .home-hero .hero-main h1 {
+        color: #ffffff;
     }
 
     @media (max-width: 640px) {
@@ -427,10 +431,14 @@
     .home-hero .hero-main p {
         font-size: 15.5px;
         line-height: 1.5;
-        color: #A1A1A6;
+        color: #515154;
         margin: 0 auto 24px;
         max-width: 580px;
         text-align: center;
+    }
+
+    .dark .home-hero .hero-main p {
+        color: #A1A1A6;
     }
 
     .home-hero .hero-search {
@@ -506,10 +514,14 @@
     }
 
     .home-hero .hero-chips-label {
-        color: #A1A1A6;
+        color: #6E6E73;
         font-weight: 500;
         margin-right: 4px;
         font-size: 12.5px;
+    }
+
+    .dark .home-hero .hero-chips-label {
+        color: #A1A1A6;
     }
 
     .home-hero .hero-chips a {
@@ -517,9 +529,9 @@
         align-items: center;
         padding: 5px 14px;
         border-radius: 9999px;
-        background-color: #2A2A2D;
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        color: #E2E8F0;
+        background-color: #F0F0F3;
+        border: 1px solid rgba(0, 0, 0, 0.08);
+        color: #1D1D1F;
         font-size: 12px;
         font-weight: 500;
         text-decoration: none;
@@ -527,10 +539,22 @@
     }
 
     .home-hero .hero-chips a:hover {
+        background-color: #E4E4E8;
+        border-color: rgba(0, 113, 227, 0.4);
+        color: #0071E3;
+        transform: translateY(-1px);
+    }
+
+    .dark .home-hero .hero-chips a {
+        background-color: #2A2A2D;
+        border-color: rgba(255, 255, 255, 0.1);
+        color: #E2E8F0;
+    }
+
+    .dark .home-hero .hero-chips a:hover {
         background-color: #333336;
         border-color: rgba(0, 113, 227, 0.5);
         color: #ffffff;
-        transform: translateY(-1px);
     }
 
     /* Right Stats Card - Exactly matching HaxMac inspection & screenshot */
@@ -2488,15 +2512,21 @@ html:not(.dark) .badge-surface:hover {
     transform: scale(0.97);
 }
 
-/* Haxmac Unified Box Container - Elevated Dark Tone matching HaxMac inspection */
+/* Haxmac Unified Box Container - Light Mode default / Dark Mode override */
 .haxmac-box-container {
-    background-color: rgba(30, 31, 38, 0.82) !important;
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border: 1px solid rgba(255, 255, 255, 0.09) !important;
-    box-shadow: rgba(255, 255, 255, 0.08) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0.45) 0px 12px 36px 0px !important;
+    background-color: rgba(255, 255, 255, 0.88) !important;
+    border: 1px solid rgba(0, 0, 0, 0.08) !important;
+    box-shadow: rgba(0, 0, 0, 0.03) 0px 1px 2px 0px, rgba(0, 0, 0, 0.06) 0px 10px 30px 0px !important;
     border-radius: 1.375rem !important; /* 22px */
     padding: 24px 28px !important;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+}
+
+.dark .haxmac-box-container {
+    background-color: rgba(30, 31, 38, 0.82) !important;
+    border: 1px solid rgba(255, 255, 255, 0.09) !important;
+    box-shadow: rgba(255, 255, 255, 0.08) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0.45) 0px 12px 36px 0px !important;
 }
 
 /* Features bullet list styling matching HaxMac */
@@ -2512,6 +2542,10 @@ html:not(.dark) .badge-surface:hover {
     margin-bottom: 0.875rem !important;
     font-size: 14.5px !important;
     line-height: 1.625 !important;
+    color: #4B5563 !important;
+}
+
+.dark .haxmac-features li {
     color: #c5cbd5 !important;
 }
 
@@ -2520,16 +2554,25 @@ html:not(.dark) .badge-surface:hover {
     position: absolute;
     left: 0.1rem;
     top: 0;
-    color: #38bdf8;
+    color: #0071E3;
     font-size: 1.35rem;
     font-weight: 900;
     line-height: 1.4;
 }
 
+.dark .haxmac-features li::before {
+    color: #38bdf8;
+}
+
 .haxmac-features li strong,
 .haxmac-features li b {
-    color: #ffffff !important;
+    color: #111827 !important;
     font-weight: 700 !important;
+}
+
+.dark .haxmac-features li strong,
+.dark .haxmac-features li b {
+    color: #ffffff !important;
 }
 
 /* Haxmac Recent Posts Row with subtle divider */
@@ -2538,9 +2581,13 @@ html:not(.dark) .badge-surface:hover {
     align-items: center;
     gap: 12px;
     padding: 10px 4px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
     text-decoration: none;
     transition: background-color 0.15s ease;
+}
+
+.dark .haxmac-recent-row {
+    border-bottom-color: rgba(255, 255, 255, 0.06);
 }
 
 .haxmac-recent-row:last-child {
@@ -2548,6 +2595,10 @@ html:not(.dark) .badge-surface:hover {
 }
 
 .haxmac-recent-row:hover .haxmac-recent-title {
+    color: #0071E3;
+}
+
+.dark .haxmac-recent-row:hover .haxmac-recent-title {
     color: #38bdf8;
 }
 
@@ -2568,6 +2619,10 @@ html:not(.dark) .badge-surface:hover {
 }
 
 .haxmac-item-row:hover {
+    background-color: rgba(0, 0, 0, 0.03);
+}
+
+.dark .haxmac-item-row:hover {
     background-color: rgba(255, 255, 255, 0.04);
 }
 
@@ -2575,9 +2630,9 @@ html:not(.dark) .badge-surface:hover {
     width: 48px;
     height: 48px;
     border-radius: 13px;
-    background-color: oklch(0.2186 0.0039 286.1);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+    background-color: #F5F5F7;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
     padding: 2px;
     flex-shrink: 0;
     overflow: hidden;
@@ -2585,6 +2640,12 @@ html:not(.dark) .badge-surface:hover {
     align-items: center;
     justify-content: center;
     transition: transform 0.2s ease;
+}
+
+.dark .haxmac-item-icon {
+    background-color: oklch(0.2186 0.0039 286.1);
+    border-color: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
 }
 
 .haxmac-item-row:hover .haxmac-item-icon {
@@ -2599,8 +2660,8 @@ html:not(.dark) .badge-surface:hover {
 }
 
 .haxmac-btn-view-pill {
-    background-color: oklch(0.2274 0.0939 260.2 / 0.4) !important;
-    color: oklch(0.7319 0.1469 247) !important;
+    background-color: rgba(0, 113, 227, 0.09) !important;
+    color: #0071E3 !important;
     font-size: 12px !important;
     font-weight: 600 !important;
     padding: 4px 14px !important;
@@ -2615,9 +2676,19 @@ html:not(.dark) .badge-surface:hover {
 }
 
 .haxmac-btn-view-pill:hover {
-    background-color: oklch(0.3278 0.1211 257.9 / 0.6) !important;
+    background-color: #0071E3 !important;
     color: #ffffff !important;
     transform: scale(1.04);
+}
+
+.dark .haxmac-btn-view-pill {
+    background-color: oklch(0.2274 0.0939 260.2 / 0.4) !important;
+    color: oklch(0.7319 0.1469 247) !important;
+}
+
+.dark .haxmac-btn-view-pill:hover {
+    background-color: oklch(0.3278 0.1211 257.9 / 0.6) !important;
+    color: #ffffff !important;
 }
 
 .vip-subtext {

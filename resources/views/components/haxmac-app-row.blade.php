@@ -24,10 +24,10 @@
 
         <!-- Info Column -->
         <div class="min-w-0 flex-1">
-            <h4 class="text-[14px] sm:text-[14.5px] font-bold text-white group-hover:text-sky-400 transition-colors truncate leading-snug">
+            <h4 class="text-[14px] sm:text-[14.5px] font-bold text-[#1D1D1F] dark:text-white group-hover:text-[#0071E3] dark:group-hover:text-sky-400 transition-colors truncate leading-snug">
                 {{ $app->name }}
             </h4>
-            <p class="text-[12px] text-[#8A8F98] truncate mt-0.5 font-medium leading-normal">
+            <p class="text-[12px] text-[#6E6E73] dark:text-[#8A8F98] truncate mt-0.5 font-medium leading-normal">
                 {{ $metaText }}
             </p>
         </div>

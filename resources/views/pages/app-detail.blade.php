@@ -112,24 +112,24 @@
 
     <div class="container-app py-6 sm:py-8 max-w-[1280px] mx-auto">
         <!-- 1. Breadcrumbs (Clean Minimalist HaxMac Style) -->
-        <nav class="flex items-center gap-1.5 text-xs text-[#8A8F98] mb-5 font-medium flex-wrap" aria-label="Breadcrumb">
-            <a href="{{ route('home') }}" class="hover:text-white transition-colors">Home</a>
-            <span class="text-white/40">›</span>
-            <a href="{{ route('category', $application->category?->slug ?? 'applications') }}" class="hover:text-white transition-colors">
+        <nav class="flex items-center gap-1.5 text-xs text-[#6E6E73] dark:text-[#8A8F98] mb-5 font-medium flex-wrap" aria-label="Breadcrumb">
+            <a href="{{ route('home') }}" class="hover:text-[#1D1D1F] dark:hover:text-white transition-colors">Home</a>
+            <span class="text-black/30 dark:text-white/40">›</span>
+            <a href="{{ route('category', $application->category?->slug ?? 'applications') }}" class="hover:text-[#1D1D1F] dark:hover:text-white transition-colors">
                 {{ $application->category?->name ?? 'Application' }}
             </a>
-            <span class="text-white/40">›</span>
-            <span class="text-white/90 truncate">{{ $application->name }}</span>
+            <span class="text-black/30 dark:text-white/40">›</span>
+            <span class="text-[#1D1D1F] dark:text-white/90 truncate">{{ $application->name }}</span>
         </nav>
 
         <!-- 2. Hero Identity Card (Floating App Banner) -->
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-5 mb-7">
             <div class="flex items-center gap-4 sm:gap-5 min-w-0">
                 <!-- 96px Squircle Icon with subtle border & shadow -->
-                <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-[22px] sm:rounded-[24px] bg-[#14151a] border border-white/10 p-1.5 sm:p-2 shrink-0 flex items-center justify-center overflow-hidden shadow-2xl">
+                <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-[22px] sm:rounded-[24px] bg-white dark:bg-[#14151a] border border-black/10 dark:border-white/10 p-1.5 sm:p-2 shrink-0 flex items-center justify-center overflow-hidden shadow-lg dark:shadow-2xl">
                     <img src="{{ $application->icon_url }}" alt="{{ $application->name }}" class="w-full h-full object-cover rounded-[16px] sm:rounded-[18px]" loading="eager" decoding="async"
                          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                    <div class="w-full h-full bg-white/10 rounded-[16px] items-center justify-center text-white font-black text-3xl" style="display: none;">
+                    <div class="w-full h-full bg-black/5 dark:bg-white/10 rounded-[16px] items-center justify-center text-[#1D1D1F] dark:text-white font-black text-3xl" style="display: none;">
                         {{ strtoupper(substr($application->name, 0, 1)) }}
                     </div>
                 </div>
@@ -137,17 +137,17 @@
                 <!-- Title, Version & Category Updated -->
                 <div class="min-w-0">
                     <div class="flex items-baseline gap-2.5 flex-wrap">
-                        <h1 class="text-2xl sm:text-3xl lg:text-[32px] font-black text-white tracking-tight leading-tight">
+                        <h1 class="text-2xl sm:text-3xl lg:text-[32px] font-black text-[#1D1D1F] dark:text-white tracking-tight leading-tight">
                             {{ $application->name }}
                         </h1>
                         @if($application->version)
-                            <span class="text-lg sm:text-xl lg:text-[22px] font-bold text-white/90 font-mono">
+                            <span class="text-lg sm:text-xl lg:text-[22px] font-bold text-[#515154] dark:text-white/90 font-mono">
                                 {{ $application->version }}
                             </span>
                         @endif
                     </div>
 
-                    <div class="flex items-center gap-2 text-xs sm:text-[13px] text-[#8A8F98] mt-1 font-medium">
+                    <div class="flex items-center gap-2 text-xs sm:text-[13px] text-[#6E6E73] dark:text-[#8A8F98] mt-1 font-medium">
                         <span>{{ $application->category?->name ?? 'Application' }}</span>
                         <span>·</span>
                         <span>Updated {{ $application->updated_at->format('F j, Y') }}</span>
@@ -175,7 +175,7 @@
 
                         @if($application->download_url_external || $application->website_url)
                             <a href="{{ $application->download_url_external ?: $application->website_url }}" target="_blank" rel="noopener noreferrer"
-                               class="text-xs text-[#8A8F98] hover:text-white transition-colors inline-flex items-center gap-1.5 py-1 px-2.5 rounded-full hover:bg-white/[0.05]"
+                               class="text-xs text-[#6E6E73] dark:text-[#8A8F98] hover:text-[#0071E3] dark:hover:text-white transition-colors inline-flex items-center gap-1.5 py-1 px-2.5 rounded-full hover:bg-black/5 dark:hover:bg-white/[0.05]"
                                title="Official Website">
                                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                     <circle cx="12" cy="12" r="10"></circle>
@@ -189,7 +189,7 @@
                         <button type="button"
                                 @click="$dispatch('open-report-modal')"
                                 onclick="window.dispatchEvent(new CustomEvent('open-report-modal'))"
-                                class="text-xs text-[#8A8F98] hover:text-amber-400 transition-colors inline-flex items-center gap-1.5 cursor-pointer py-1 px-2.5 rounded-full hover:bg-white/[0.05]"
+                                class="text-xs text-[#6E6E73] dark:text-[#8A8F98] hover:text-amber-500 transition-colors inline-flex items-center gap-1.5 cursor-pointer py-1 px-2.5 rounded-full hover:bg-black/5 dark:hover:bg-white/[0.05]"
                                 title="Report broken link">
                             <svg class="w-3.5 h-3.5 text-amber-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
@@ -201,44 +201,44 @@
             </div>
         </div>
 
-        <!-- 3. 5-Column Key Metric Specs Bar (Single unified dark container) -->
+        <!-- 3. 5-Column Key Metric Specs Bar (Single unified container) -->
         <div class="haxmac-box-container mb-10 !p-4 sm:!p-5">
-            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 divide-y sm:divide-y-0 sm:divide-x divide-white/[0.08] text-center">
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 divide-y sm:divide-y-0 sm:divide-x divide-black/[0.08] dark:divide-white/[0.08] text-center">
                 <!-- 1. Version -->
                 <div class="pt-2 sm:pt-0 sm:px-3">
-                    <span class="text-[10px] font-black uppercase tracking-widest text-[#8A8F98] block mb-1">VERSION</span>
-                    <span class="text-sm sm:text-[15px] font-black text-white block">{{ $application->version ?? '1.0' }}</span>
-                    <span class="text-[11px] text-[#6B7280] block mt-0.5">{{ $application->released_at ? $application->released_at->format('M j, Y') : $application->updated_at->format('M j, Y') }}</span>
+                    <span class="text-[10px] font-black uppercase tracking-widest text-[#6E6E73] dark:text-[#8A8F98] block mb-1">VERSION</span>
+                    <span class="text-sm sm:text-[15px] font-black text-[#1D1D1F] dark:text-white block">{{ $application->version ?? '1.0' }}</span>
+                    <span class="text-[11px] text-[#8E8E93] dark:text-[#6B7280] block mt-0.5">{{ $application->released_at ? $application->released_at->format('M j, Y') : $application->updated_at->format('M j, Y') }}</span>
                 </div>
 
                 <!-- 2. Size -->
                 <div class="pt-2 sm:pt-0 sm:px-3">
-                    <span class="text-[10px] font-black uppercase tracking-widest text-[#8A8F98] block mb-1">SIZE</span>
-                    <span class="text-sm sm:text-[15px] font-black text-white block">{{ $application->formatted_size }}</span>
-                    <span class="text-[11px] text-[#6B7280] block mt-0.5">MB</span>
+                    <span class="text-[10px] font-black uppercase tracking-widest text-[#6E6E73] dark:text-[#8A8F98] block mb-1">SIZE</span>
+                    <span class="text-sm sm:text-[15px] font-black text-[#1D1D1F] dark:text-white block">{{ $application->formatted_size }}</span>
+                    <span class="text-[11px] text-[#8E8E93] dark:text-[#6B7280] block mt-0.5">MB</span>
                 </div>
 
                 <!-- 3. Requires -->
                 <div class="pt-2 sm:pt-0 sm:px-3">
-                    <span class="text-[10px] font-black uppercase tracking-widest text-[#8A8F98] block mb-1">REQUIRES</span>
-                    <span class="text-sm sm:text-[15px] font-black text-white block truncate" title="{{ $application->platform ?? 'macOS 12.0 or later' }}">
+                    <span class="text-[10px] font-black uppercase tracking-widest text-[#6E6E73] dark:text-[#8A8F98] block mb-1">REQUIRES</span>
+                    <span class="text-sm sm:text-[15px] font-black text-[#1D1D1F] dark:text-white block truncate" title="{{ $application->platform ?? 'macOS 12.0 or later' }}">
                         {{ $application->platform ?? 'macOS 12.0' }}
                     </span>
-                    <span class="text-[11px] text-[#6B7280] block mt-0.5">or later</span>
+                    <span class="text-[11px] text-[#8E8E93] dark:text-[#6B7280] block mt-0.5">or later</span>
                 </div>
 
                 <!-- 4. Architecture -->
                 <div class="pt-2 sm:pt-0 sm:px-3">
-                    <span class="text-[10px] font-black uppercase tracking-widest text-[#8A8F98] block mb-1">ARCHITECTURE</span>
-                    <span class="text-sm sm:text-[15px] font-black text-white block">Universal</span>
-                    <span class="text-[11px] text-[#6B7280] block mt-0.5">Apple Silicon and Intel</span>
+                    <span class="text-[10px] font-black uppercase tracking-widest text-[#6E6E73] dark:text-[#8A8F98] block mb-1">ARCHITECTURE</span>
+                    <span class="text-sm sm:text-[15px] font-black text-[#1D1D1F] dark:text-white block">Universal</span>
+                    <span class="text-[11px] text-[#8E8E93] dark:text-[#6B7280] block mt-0.5">Apple Silicon and Intel</span>
                 </div>
 
                 <!-- 5. Downloads -->
                 <div class="pt-2 sm:pt-0 sm:px-3 col-span-2 sm:col-span-1">
-                    <span class="text-[10px] font-black uppercase tracking-widest text-[#8A8F98] block mb-1">DOWNLOADS</span>
-                    <span class="text-sm sm:text-[15px] font-black text-white block">{{ $application->formatted_downloads }}</span>
-                    <span class="text-[11px] text-[#6B7280] block mt-0.5">All time</span>
+                    <span class="text-[10px] font-black uppercase tracking-widest text-[#6E6E73] dark:text-[#8A8F98] block mb-1">DOWNLOADS</span>
+                    <span class="text-sm sm:text-[15px] font-black text-[#1D1D1F] dark:text-white block">{{ $application->formatted_downloads }}</span>
+                    <span class="text-[11px] text-[#8E8E93] dark:text-[#6B7280] block mt-0.5">All time</span>
                 </div>
             </div>
         </div>
@@ -246,18 +246,18 @@
         <!-- 4. Screenshots Carousel Section -->
         @if(($application->images && $application->images->count() > 0) || $application->screenshot_url)
         <div class="mb-10" x-data="{ zoomModal: null }">
-            <h2 class="text-lg font-bold text-white mb-3.5 tracking-tight px-1">Screenshots</h2>
+            <h2 class="text-lg font-bold text-[#1D1D1F] dark:text-white mb-3.5 tracking-tight px-1">Screenshots</h2>
             <!-- Horizontal scrollable slider -->
             <div class="flex items-center gap-4 overflow-x-auto pb-4 pt-1 snap-x no-scrollbar">
                 @if($application->images && $application->images->count() > 0)
                     @foreach($application->images as $img)
-                        <div class="snap-start shrink-0 w-[280px] sm:w-[360px] lg:w-[400px] rounded-2xl overflow-hidden bg-[#14151a] border border-white/10 shadow-xl cursor-pointer hover:border-white/30 transition-all duration-200"
+                        <div class="snap-start shrink-0 w-[280px] sm:w-[360px] lg:w-[400px] rounded-2xl overflow-hidden bg-white dark:bg-[#14151a] border border-black/10 dark:border-white/10 shadow-md dark:shadow-xl cursor-pointer hover:border-[#0071E3] dark:hover:border-white/30 transition-all duration-200"
                              @click="zoomModal = '{{ $img->url }}'">
                             <img src="{{ $img->url }}" alt="{{ $application->name }} screenshot" class="w-full h-[200px] sm:h-[240px] object-cover hover:scale-[1.02] transition-transform duration-300" loading="lazy">
                         </div>
                     @endforeach
                 @elseif($application->screenshot_url)
-                    <div class="snap-start shrink-0 w-[280px] sm:w-[360px] lg:w-[400px] rounded-2xl overflow-hidden bg-[#14151a] border border-white/10 shadow-xl cursor-pointer hover:border-white/30 transition-all duration-200"
+                    <div class="snap-start shrink-0 w-[280px] sm:w-[360px] lg:w-[400px] rounded-2xl overflow-hidden bg-white dark:bg-[#14151a] border border-black/10 dark:border-white/10 shadow-md dark:shadow-xl cursor-pointer hover:border-[#0071E3] dark:hover:border-white/30 transition-all duration-200"
                          @click="zoomModal = '{{ $application->screenshot_url }}'">
                         <img src="{{ $application->screenshot_url }}" alt="{{ $application->name }} screenshot" class="w-full h-[200px] sm:h-[240px] object-cover hover:scale-[1.02] transition-transform duration-300" loading="lazy">
                     </div>
@@ -285,7 +285,7 @@
             <div class="space-y-6">
                 <!-- App Description & Features Card (HaxMac exact layout) -->
                 <div class="haxmac-box-container space-y-6">
-                    <div class="text-[14.5px] leading-relaxed text-[#c0c5cf] space-y-4">
+                    <div class="text-[14.5px] leading-relaxed text-[#374151] dark:text-[#c0c5cf] space-y-4">
                         @if(!empty($application->description))
                             {!! $application->description !!}
                         @else
@@ -295,7 +295,7 @@
 
                     @if(!empty($application->features))
                         <div>
-                            <h3 class="text-base sm:text-[17px] font-bold text-white mb-3">Features</h3>
+                            <h3 class="text-base sm:text-[17px] font-bold text-[#1D1D1F] dark:text-white mb-3">Features</h3>
                             <div class="haxmac-features">
                                 {!! $application->features !!}
                             </div>
@@ -305,14 +305,14 @@
 
                 <!-- What's New / Changelog Card -->
                 <div class="haxmac-box-container">
-                    <div class="flex items-center justify-between pb-3 border-b border-white/[0.08] mb-3">
-                        <h3 class="text-base font-bold text-white">What's New</h3>
-                        <span class="text-xs text-[#8A8F98]">{{ $application->updated_at->format('F j, Y') }}</span>
+                    <div class="flex items-center justify-between pb-3 border-b border-black/[0.08] dark:border-white/[0.08] mb-3">
+                        <h3 class="text-base font-bold text-[#1D1D1F] dark:text-white">What's New</h3>
+                        <span class="text-xs text-[#6E6E73] dark:text-[#8A8F98]">{{ $application->updated_at->format('F j, Y') }}</span>
                     </div>
-                    <div class="text-xs sm:text-[13.5px] text-[#8A8F98]">
-                        <div class="font-bold text-white mb-1.5">Version {{ $application->version ?? '1.0' }}</div>
+                    <div class="text-xs sm:text-[13.5px] text-[#6E6E73] dark:text-[#8A8F98]">
+                        <div class="font-bold text-[#1D1D1F] dark:text-white mb-1.5">Version {{ $application->version ?? '1.0' }}</div>
                         @if(!empty($application->whats_new))
-                            <div class="prose prose-invert max-w-none text-xs sm:text-sm text-[#c0c5cf]">
+                            <div class="prose prose-invert max-w-none text-xs sm:text-sm text-[#374151] dark:text-[#c0c5cf]">
                                 {!! $application->whats_new !!}
                             </div>
                         @else
@@ -322,14 +322,14 @@
                 </div>
 
                 <!-- Social Share Bar (Pills style) -->
-                <div class="flex items-center gap-2 flex-wrap text-xs text-[#8A8F98]">
-                    <span class="font-bold mr-1 text-white/80">Share:</span>
-                    <a href="https://www.facebook.com/sharer/sharer.php?u={{ urlencode(url()->current()) }}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] text-white/90 hover:text-white transition-colors">Facebook</a>
-                    <a href="https://twitter.com/intent/tweet?url={{ urlencode(url()->current()) }}&text={{ urlencode($application->name) }}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] text-white/90 hover:text-white transition-colors">𝕏</a>
-                    <a href="https://api.whatsapp.com/send?text={{ urlencode($application->name . ' - ' . url()->current()) }}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] text-white/90 hover:text-white transition-colors">WhatsApp</a>
-                    <a href="https://t.me/share/url?url={{ urlencode(url()->current()) }}&text={{ urlencode($application->name) }}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] text-white/90 hover:text-white transition-colors">Telegram</a>
-                    <a href="https://reddit.com/submit?url={{ urlencode(url()->current()) }}&title={{ urlencode($application->name) }}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] text-white/90 hover:text-white transition-colors">Reddit</a>
-                    <button type="button" onclick="navigator.clipboard.writeText('{{ url()->current() }}'); alert('Link copied to clipboard!');" class="px-3.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] text-white/90 hover:text-white transition-colors cursor-pointer">Copy link</button>
+                <div class="flex items-center gap-2 flex-wrap text-xs text-[#6E6E73] dark:text-[#8A8F98]">
+                    <span class="font-bold mr-1 text-[#1D1D1F] dark:text-white/80">Share:</span>
+                    <a href="https://www.facebook.com/sharer/sharer.php?u={{ urlencode(url()->current()) }}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-full bg-black/5 dark:bg-white/[0.06] hover:bg-black/10 dark:hover:bg-white/[0.12] text-[#1D1D1F] dark:text-white/90 hover:text-[#0071E3] dark:hover:text-white transition-colors">Facebook</a>
+                    <a href="https://twitter.com/intent/tweet?url={{ urlencode(url()->current()) }}&text={{ urlencode($application->name) }}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-full bg-black/5 dark:bg-white/[0.06] hover:bg-black/10 dark:hover:bg-white/[0.12] text-[#1D1D1F] dark:text-white/90 hover:text-[#0071E3] dark:hover:text-white transition-colors">𝕏</a>
+                    <a href="https://api.whatsapp.com/send?text={{ urlencode($application->name . ' - ' . url()->current()) }}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-full bg-black/5 dark:bg-white/[0.06] hover:bg-black/10 dark:hover:bg-white/[0.12] text-[#1D1D1F] dark:text-white/90 hover:text-[#0071E3] dark:hover:text-white transition-colors">WhatsApp</a>
+                    <a href="https://t.me/share/url?url={{ urlencode(url()->current()) }}&text={{ urlencode($application->name) }}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-full bg-black/5 dark:bg-white/[0.06] hover:bg-black/10 dark:hover:bg-white/[0.12] text-[#1D1D1F] dark:text-white/90 hover:text-[#0071E3] dark:hover:text-white transition-colors">Telegram</a>
+                    <a href="https://reddit.com/submit?url={{ urlencode(url()->current()) }}&title={{ urlencode($application->name) }}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-full bg-black/5 dark:bg-white/[0.06] hover:bg-black/10 dark:hover:bg-white/[0.12] text-[#1D1D1F] dark:text-white/90 hover:text-[#0071E3] dark:hover:text-white transition-colors">Reddit</a>
+                    <button type="button" onclick="navigator.clipboard.writeText('{{ url()->current() }}'); alert('Link copied to clipboard!');" class="px-3.5 py-1.5 rounded-full bg-black/5 dark:bg-white/[0.06] hover:bg-black/10 dark:hover:bg-white/[0.12] text-[#1D1D1F] dark:text-white/90 hover:text-[#0071E3] dark:hover:text-white transition-colors cursor-pointer">Copy link</button>
                 </div>
             </div>
 
@@ -337,25 +337,25 @@
             <div class="space-y-6">
                 <!-- Recent Posts Widget Card (HaxMac exact layout) -->
                 <div class="haxmac-box-container !p-5">
-                    <div class="flex items-center justify-between pb-3 border-b border-white/[0.08] mb-1 px-1">
-                        <h3 class="text-[15px] font-bold text-white tracking-tight">Recent posts</h3>
-                        <a href="{{ route('new') }}" class="text-xs font-semibold text-sky-400 hover:text-sky-300">See all &rsaquo;</a>
+                    <div class="flex items-center justify-between pb-3 border-b border-black/[0.08] dark:border-white/[0.08] mb-1 px-1">
+                        <h3 class="text-[15px] font-bold text-[#1D1D1F] dark:text-white tracking-tight">Recent posts</h3>
+                        <a href="{{ route('new') }}" class="text-xs font-semibold text-[#0071E3] dark:text-sky-400 hover:text-[#0077ED] dark:hover:text-sky-300">See all &rsaquo;</a>
                     </div>
                     <div>
                         @foreach($recentPosts->take(6) as $recentApp)
                             <a href="{{ route('app', $recentApp->slug) }}" class="haxmac-recent-row group">
-                                <div class="haxmac-recent-icon w-[42px] h-[42px] rounded-[11px] bg-[#14151a] border border-white/10 p-0.5 shrink-0 overflow-hidden shadow-sm flex items-center justify-center transition-transform">
+                                <div class="haxmac-recent-icon w-[42px] h-[42px] rounded-[11px] bg-[#F5F5F7] dark:bg-[#14151a] border border-black/10 dark:border-white/10 p-0.5 shrink-0 overflow-hidden shadow-sm flex items-center justify-center transition-transform">
                                     <img src="{{ $recentApp->icon_url }}" alt="{{ $recentApp->name }}" class="w-full h-full object-cover rounded-[9px]" loading="lazy"
                                          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                                    <div class="w-full h-full bg-white/10 rounded-[9px] items-center justify-center text-white/90 font-bold text-xs" style="display: none;">
+                                    <div class="w-full h-full bg-black/5 dark:bg-white/10 rounded-[9px] items-center justify-center text-[#1D1D1F] dark:text-white/90 font-bold text-xs" style="display: none;">
                                         {{ strtoupper(substr($recentApp->name, 0, 1)) }}
                                     </div>
                                 </div>
                                 <div class="min-w-0 flex-1">
-                                    <h4 class="haxmac-recent-title text-[13.5px] font-bold text-white transition-colors truncate">
+                                    <h4 class="haxmac-recent-title text-[13.5px] font-bold text-[#1D1D1F] dark:text-white transition-colors truncate">
                                         {{ $recentApp->name }}
                                     </h4>
-                                    <p class="text-[11.5px] text-[#8A8F98] truncate mt-0.5 font-medium">
+                                    <p class="text-[11.5px] text-[#6E6E73] dark:text-[#8A8F98] truncate mt-0.5 font-medium">
                                         @if($recentApp->version) v{{ $recentApp->version }} · @endif Updated {{ $recentApp->updated_at->format('M j, Y') }}
                                     </p>
                                 </div>
@@ -370,8 +370,8 @@
         @if(isset($moreApps) && $moreApps->count() > 0)
         <div class="mb-10">
             <div class="flex items-center justify-between mb-3 px-1">
-                <h2 class="text-lg font-bold text-white tracking-tight">More apps for you</h2>
-                <a href="{{ route('category', $application->category?->slug ?? 'applications') }}" class="text-xs font-semibold text-sky-400 hover:text-sky-300">
+                <h2 class="text-lg font-bold text-[#1D1D1F] dark:text-white tracking-tight">More apps for you</h2>
+                <a href="{{ route('category', $application->category?->slug ?? 'applications') }}" class="text-xs font-semibold text-[#0071E3] dark:text-sky-400 hover:text-[#0077ED] dark:hover:text-sky-300">
                     See all {{ $application->category?->name ?? 'Apps' }} &rsaquo;
                 </a>
             </div>
@@ -383,15 +383,15 @@
                                 <div class="haxmac-item-icon">
                                     <img src="{{ $altApp->icon_url }}" alt="{{ $altApp->name }}" loading="lazy"
                                          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                                    <div class="w-full h-full bg-white/10 rounded-[10px] items-center justify-center text-white/90 font-bold text-base" style="display: none;">
+                                    <div class="w-full h-full bg-black/5 dark:bg-white/10 rounded-[10px] items-center justify-center text-[#1D1D1F] dark:text-white/90 font-bold text-base" style="display: none;">
                                         {{ strtoupper(substr($altApp->name, 0, 1)) }}
                                     </div>
                                 </div>
                                 <div class="min-w-0 flex-1">
-                                    <h4 class="text-[14px] font-bold text-white group-hover:text-sky-400 transition-colors truncate">
+                                    <h4 class="text-[14px] font-bold text-[#1D1D1F] dark:text-white group-hover:text-[#0071E3] dark:group-hover:text-sky-400 transition-colors truncate">
                                         {{ $altApp->name }}
                                     </h4>
-                                    <p class="text-[12px] text-[#8A8F98] truncate mt-0.5 font-medium">
+                                    <p class="text-[12px] text-[#6E6E73] dark:text-[#8A8F98] truncate mt-0.5 font-medium">
                                         {{ $altApp->category?->name ?? 'Apps' }} · v{{ $altApp->version }}
                                     </p>
                                 </div>
@@ -412,17 +412,17 @@
              }">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                    <h3 class="text-base font-bold text-white">Ratings &amp; Reviews</h3>
-                    <span class="text-xs text-[#8A8F98]">({{ $application->reviews_count > 0 ? $application->reviews_count : 1 }} {{ Str::plural('rating', max($application->reviews_count, 1)) }})</span>
+                    <h3 class="text-base font-bold text-[#1D1D1F] dark:text-white">Ratings &amp; Reviews</h3>
+                    <span class="text-xs text-[#6E6E73] dark:text-[#8A8F98]">({{ $application->reviews_count > 0 ? $application->reviews_count : 1 }} {{ Str::plural('rating', max($application->reviews_count, 1)) }})</span>
                 </div>
                 <div class="flex items-center gap-3">
-                    <span class="text-xs sm:text-[13px] text-white/90 font-medium">How would you rate this app?</span>
+                    <span class="text-xs sm:text-[13px] text-[#1D1D1F] dark:text-white/90 font-medium">How would you rate this app?</span>
                     <div class="inline-flex items-center gap-1" @mouseleave="hoverRating = 0">
                         @for($i = 1; $i <= 5; $i++)
                             <button type="button" class="cursor-pointer transition-transform hover:scale-125 focus:outline-none text-lg text-amber-400"
                                     @mouseenter="hoverRating = {{ $i }}"
                                     @click="window.dispatchEvent(new CustomEvent('select-form-rating', { detail: {{ $i }} }))"
-                                    :class="(hoverRating > 0 ? {{ $i }} <= hoverRating : (currentRating > 0 && {{ $i }} <= currentRating)) ? 'text-amber-400 drop-shadow-[0_0_8px_rgba(251,191,36,0.6)]' : 'text-slate-600'">
+                                    :class="(hoverRating > 0 ? {{ $i }} <= hoverRating : (currentRating > 0 && {{ $i }} <= currentRating)) ? 'text-amber-400 drop-shadow-[0_0_8px_rgba(251,191,36,0.6)]' : 'text-slate-300 dark:text-slate-600'">
                                 ★
                             </button>
                         @endfor
@@ -434,20 +434,20 @@
         <!-- 8. Comments Section -->
         <div class="mb-12">
             <div class="flex items-center justify-between mb-4 px-1">
-                <h3 class="text-lg font-bold text-white">
+                <h3 class="text-lg font-bold text-[#1D1D1F] dark:text-white">
                     {{ $application->approvedReviews->count() }} {{ Str::plural('Comment', $application->approvedReviews->count()) }}
                 </h3>
                 <div class="flex items-center gap-1 text-xs">
-                    <a href="?sort_comments=top" class="px-2.5 py-1 rounded-full {{ request('sort_comments', 'top') === 'top' ? 'bg-white/10 text-white font-bold' : 'text-[#8A8F98] hover:text-white' }}">Top</a>
-                    <a href="?sort_comments=new" class="px-2.5 py-1 rounded-full {{ request('sort_comments') === 'new' ? 'bg-white/10 text-white font-bold' : 'text-[#8A8F98] hover:text-white' }}">New</a>
-                    <a href="?sort_comments=trending" class="px-2.5 py-1 rounded-full {{ request('sort_comments') === 'trending' ? 'bg-white/10 text-white font-bold' : 'text-[#8A8F98] hover:text-white' }}">Trending</a>
+                    <a href="?sort_comments=top" class="px-2.5 py-1 rounded-full {{ request('sort_comments', 'top') === 'top' ? 'bg-black/5 dark:bg-white/10 text-[#1D1D1F] dark:text-white font-bold' : 'text-[#6E6E73] dark:text-[#8A8F98] hover:text-[#1D1D1F] dark:hover:text-white' }}">Top</a>
+                    <a href="?sort_comments=new" class="px-2.5 py-1 rounded-full {{ request('sort_comments') === 'new' ? 'bg-black/5 dark:bg-white/10 text-[#1D1D1F] dark:text-white font-bold' : 'text-[#6E6E73] dark:text-[#8A8F98] hover:text-[#1D1D1F] dark:hover:text-white' }}">New</a>
+                    <a href="?sort_comments=trending" class="px-2.5 py-1 rounded-full {{ request('sort_comments') === 'trending' ? 'bg-black/5 dark:bg-white/10 text-[#1D1D1F] dark:text-white font-bold' : 'text-[#6E6E73] dark:text-[#8A8F98] hover:text-[#1D1D1F] dark:hover:text-white' }}">Trending</a>
                 </div>
             </div>
 
             <!-- Leave a reply form -->
             <div class="haxmac-box-container mb-6">
-                <h4 class="text-sm font-bold text-white mb-2">Leave a reply</h4>
-                <p class="text-xs text-[#8A8F98] mb-4">Your email address will not be published. Required fields are marked *</p>
+                <h4 class="text-sm font-bold text-[#1D1D1F] dark:text-white mb-2">Leave a reply</h4>
+                <p class="text-xs text-[#6E6E73] dark:text-[#8A8F98] mb-4">Your email address will not be published. Required fields are marked *</p>
                 <form action="{{ route('app.review', $application->slug) }}" method="POST" class="space-y-3">
                     @csrf
                     <div>
