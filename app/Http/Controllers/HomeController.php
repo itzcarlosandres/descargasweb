@@ -39,13 +39,10 @@ class HomeController extends Controller
             ];
         });
 
-        // Consultas directas e instantáneas (1-2 ms) sin serializar modelos en caché
-        // 1. Top 2 Hero Banners (Popular this week)
-        $heroBanners = Application::published()
-            ->with('category')
-            ->orderByDesc('downloads')
-            ->limit(2)
-            ->get();
+        // 1. Top 2 Hero Banners (Popular this week automáticos con score semanal dinámico)
+        $heroBanners = Cache::remember('home_hero_banners', 1800, function () {
+            return Application::getPopularThisWeek(2);
+        });
 
         if ($heroBanners->count() < 2) {
             $heroBanners = Application::published()
@@ -55,19 +52,22 @@ class HomeController extends Controller
                 ->get();
         }
 
-        // 2. New & Updated (6 apps para la cuadrícula 3x2)
-        $newAndUpdated = Application::published()
-            ->with('category')
-            ->latest('updated_at')
-            ->limit(6)
-            ->get();
+        $bannerIds = $heroBanners->pluck('id')->toArray();
 
-        // 3. Popular this week ranking (6 apps para la lista 1..6)
-        $popularWeek = Application::published()
-            ->with('category')
-            ->orderByDesc('downloads')
-            ->limit(6)
-            ->get();
+        // 2. New & Updated (6 apps más recientes/actualizadas, sin duplicar los banners)
+        $newAndUpdated = Cache::remember('home_new_updated', 900, function () use ($bannerIds) {
+            return Application::published()
+                ->with('category')
+                ->when(! empty($bannerIds), fn ($q) => $q->whereNotIn('id', $bannerIds))
+                ->latest('updated_at')
+                ->limit(6)
+                ->get();
+        });
+
+        // 3. Popular this week ranking (6 apps para la lista 1..6, puestos #3 a #8 sin duplicar los banners)
+        $popularWeek = Cache::remember('home_popular_week', 1800, function () use ($bannerIds) {
+            return Application::getPopularThisWeek(6, $bannerIds);
+        });
 
         $featured = Application::published()
             ->featured()

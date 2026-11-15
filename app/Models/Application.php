@@ -73,10 +73,68 @@ class Application extends Model
             cache()->forget('home_featured_apps');
             cache()->forget('home_recently_updated_apps');
             cache()->forget('home_top_categories');
+            cache()->forget('home_hero_banners');
+            cache()->forget('home_popular_week');
+            cache()->forget('home_new_updated');
         };
 
         static::saved($clearHomeCaches);
         static::deleted($clearHomeCaches);
+    }
+
+    /**
+     * Get automatically ranked trending/popular apps for the current week.
+     * Combines 7-day download logs, freshness/update bonus, popularity flags, and all-time downloads.
+     *
+     * @param int $limit
+     * @param array<int> $excludeIds
+     * @return \Illuminate\Database\Eloquent\Collection<int, \App\Models\Application>
+     */
+    public static function getPopularThisWeek(int $limit = 8, array $excludeIds = []): Collection
+    {
+        $since = now()->subDays(7);
+
+        // 1. Real download logs in the past 7 days
+        $weeklyDownloads = \Illuminate\Support\Facades\DB::table('downloads')
+            ->select('application_id', \Illuminate\Support\Facades\DB::raw('count(*) as count'))
+            ->where('downloaded_at', '>=', $since)
+            ->groupBy('application_id')
+            ->pluck('count', 'application_id');
+
+        // 2. Fetch published candidates
+        $query = static::published()
+            ->with('category')
+            ->when(! empty($excludeIds), fn ($q) => $q->whereNotIn('id', $excludeIds));
+
+        $candidates = $query
+            ->orderByDesc('downloads')
+            ->limit(max($limit * 4, 40))
+            ->get();
+
+        // 3. Compute dynamic weekly trending score
+        $currentWeek = (int) date('W');
+        $ranked = $candidates->sortByDesc(function (self $app) use ($weeklyDownloads, $currentWeek) {
+            $weeklyDl = (int) ($weeklyDownloads[$app->id] ?? 0);
+            $totalDl = (int) ($app->downloads ?? 0);
+            $isRecentlyUpdated = $app->updated_at && $app->updated_at->greaterThanOrEqualTo(now()->subDays(14));
+            $isPopular = (bool) $app->popular;
+
+            // Score calculation:
+            // - Weekly direct downloads carry 100x weight
+            // - Recent updates in the last 14 days get +50 points
+            // - Editorial popular flag gets +30 points
+            // - All-time downloads provide baseline (0.05x)
+            // - Weekly deterministic rotation seed (0-15) to rotate smoothly each week
+            $weeklyRotationSeed = (abs(crc32($app->id.'-'.$currentWeek)) % 15);
+
+            return ($weeklyDl * 100)
+                + ($isRecentlyUpdated ? 50 : 0)
+                + ($isPopular ? 30 : 0)
+                + ($totalDl * 0.05)
+                + $weeklyRotationSeed;
+        });
+
+        return new Collection($ranked->take($limit)->values()->all());
     }
 
     public function category(): BelongsTo
