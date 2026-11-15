@@ -48,7 +48,7 @@ class Setting extends Model
         'discord_url' => 'https://discord.gg/hackmac',
         'ai_provider' => 'gemini',
         'deepseek_api_key' => '',
-        'deepseek_model' => 'deepseek-chat',
+        'deepseek_model' => 'deepseek-flash',
         'gemini_api_key' => '',
         'gemini_model' => 'gemini-2.5-flash',
         'gemini_auto_generate' => '1',

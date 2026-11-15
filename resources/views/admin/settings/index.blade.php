@@ -1227,7 +1227,7 @@
                                     <span class="text-sm font-bold text-white">DeepSeek</span>
                                     <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-blue-500/20 text-blue-400">RECOMENDADO</span>
                                 </div>
-                                <p class="text-xs text-[#8C847A] mt-0.5">Ultra humano, redacción fluida y costos mínimos (deepseek-chat V3).</p>
+                                <p class="text-xs text-[#8C847A] mt-0.5">Ultra rápido, redacción fluida y costos mínimos (deepseek-flash).</p>
                             </div>
                         </label>
 
@@ -1310,8 +1310,6 @@
                                 class="w-full bg-[#12100E] border border-[#2B241C] focus:border-blue-500 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none transition-colors">
                             <option value="deepseek-flash">deepseek-flash (El más rápido y económico - Recomendado)</option>
                             <option value="deepseek-v4-pro">deepseek-v4-pro (Modelo Pro - Alta precisión y contexto)</option>
-                            <option value="deepseek-chat">deepseek-chat (DeepSeek V3 Oficial)</option>
-                            <option value="deepseek-reasoner">deepseek-reasoner (DeepSeek R1 Razonamiento)</option>
                         </select>
                         <div class="mt-2 flex items-center gap-2">
                             <input type="text"
