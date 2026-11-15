@@ -2633,5 +2633,124 @@ html:not(.dark) .badge-surface:hover {
     transform: translateX(4px) !important;
 }
 
+/* ==========================================================================
+   Haxmac Floating Island Header Bar
+   ========================================================================== */
+
+:root {
+    --header-h: 56px;
+}
+
+.header-wrapper {
+    position: sticky;
+    top: 12px;
+    z-index: 50;
+    width: 100%;
+    padding: 0 16px;
+    pointer-events: none;
+    margin-bottom: 8px;
+}
+
+@media (max-width: 640px) {
+    .header-wrapper {
+        top: 8px;
+        padding: 0 10px;
+        margin-bottom: 4px;
+    }
+}
+
+.header-bar {
+    display: flex;
+    position: relative;
+    z-index: 50;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    height: var(--header-h, 56px);
+    max-width: 1280px;
+    width: 100%;
+    margin: 0 auto;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 15px;
+    line-height: 22.5px;
+    color: var(--text, #f5f5f7);
+    border-radius: 999px;
+    padding: 0px 8px 0px 18px;
+    background-color: rgba(34, 34, 38, 0.64);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    box-shadow: rgba(255, 255, 255, 0.13) 0px 0px 0px 1px inset, 
+                rgba(0, 0, 0, 0.6) 0px 0px 0px 0.5px, 
+                rgba(0, 0, 0, 0.45) 0px 10px 36px 0px, 
+                rgba(0, 0, 0, 0.3) 0px 1px 3px 0px;
+    pointer-events: auto;
+    transition: all 0.25s ease;
+}
+
+html:not(.dark) .header-bar {
+    background-color: rgba(255, 255, 255, 0.82);
+    color: #1D1D1F;
+    box-shadow: rgba(0, 0, 0, 0.08) 0px 0px 0px 1px inset, 
+                rgba(0, 0, 0, 0.05) 0px 1px 2px 0px, 
+                rgba(0, 0, 0, 0.12) 0px 10px 30px 0px;
+}
+
+.header-bar .nav-link-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 13px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 500;
+    color: rgba(245, 245, 247, 0.88);
+    transition: all 0.2s ease;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.header-bar .nav-link-pill:hover,
+.header-bar .nav-link-pill.active {
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.09);
+}
+
+html:not(.dark) .header-bar .nav-link-pill {
+    color: #374151;
+}
+
+html:not(.dark) .header-bar .nav-link-pill:hover,
+html:not(.dark) .header-bar .nav-link-pill.active {
+    color: #111827;
+    background-color: rgba(0, 0, 0, 0.06);
+}
+
+.header-bar .icon-pill-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(245, 245, 247, 0.85);
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.header-bar .icon-pill-btn:hover {
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+html:not(.dark) .header-bar .icon-pill-btn {
+    color: #4b5563;
+}
+
+html:not(.dark) .header-bar .icon-pill-btn:hover {
+    color: #111827;
+    background-color: rgba(0, 0, 0, 0.06);
+}
+
+
 
 
