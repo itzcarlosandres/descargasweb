@@ -363,6 +363,90 @@
                         @endforeach
                     </div>
                 </div>
+
+                <!-- Version History Widget Card (HaxMac Organized Style) -->
+                <div class="haxmac-box-container !p-5" x-data="{ showAllVersions: false }">
+                    <div class="flex items-center justify-between pb-3 border-b border-black/[0.08] dark:border-white/[0.08] mb-1 px-1">
+                        <div class="flex items-center gap-2">
+                            <h3 class="text-[15px] font-bold text-[#1D1D1F] dark:text-white tracking-tight">Version history</h3>
+                        </div>
+                        <span class="text-[11px] font-semibold text-[#0071E3] dark:text-sky-400 bg-[#0071E3]/10 dark:bg-sky-400/10 px-2 py-0.5 rounded-full">
+                            {{ $application->versions && $application->versions->count() > 0 ? $application->versions->count() : 1 }} {{ Str::plural('build', max($application->versions?->count() ?? 0, 1)) }}
+                        </span>
+                    </div>
+
+                    <div>
+                        @if($application->versions && $application->versions->count() > 0)
+                            @foreach($application->versions as $ver)
+                                <div x-show="showAllVersions || {{ $loop->index }} < 4"
+                                     x-transition:enter="transition ease-out duration-150"
+                                     x-transition:enter-start="opacity-0 -translate-y-1"
+                                     x-transition:enter-end="opacity-100 translate-y-0"
+                                     class="flex items-center justify-between gap-3 py-2.5 px-1 border-b border-black/[0.06] dark:border-white/[0.06] last:border-b-0">
+                                    <div class="min-w-0 flex-1">
+                                        <div class="flex items-center gap-2 flex-wrap">
+                                            <span class="text-[13px] font-bold font-mono text-[#1D1D1F] dark:text-white">v{{ $ver->version }}</span>
+                                            @if($ver->is_current || ($loop->first && !$application->versions->contains('is_current', true)))
+                                                <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 bg-emerald-500/15 border border-emerald-500/30 px-1.5 py-0.5 rounded-md leading-none">Latest</span>
+                                            @else
+                                                <span class="text-[10px] font-medium text-[#6E6E73] dark:text-[#8A8F98] bg-black/5 dark:bg-white/5 px-1.5 py-0.5 rounded leading-none">Archived</span>
+                                            @endif
+                                        </div>
+                                        <p class="text-[11px] text-[#6E6E73] dark:text-[#8A8F98] mt-0.5 truncate">
+                                            <span>{{ $ver->released_at ? $ver->released_at->format('M j, Y') : $application->updated_at->format('M j, Y') }}</span>
+                                            @if($ver->size)
+                                                <span>·</span>
+                                                <span>{{ $ver->size }}</span>
+                                            @endif
+                                        </p>
+                                    </div>
+
+                                    <div class="flex items-center gap-1.5 shrink-0">
+                                        @if($ver->torrent_url || $ver->torrent_file_path)
+                                            <a href="{{ route('download', ['application' => $application->slug, 'version' => $ver->id, 'type' => 'torrent']) }}"
+                                               class="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 hover:underline px-1.5 py-0.5"
+                                               title="Download Torrent v{{ $ver->version }}">
+                                                Torrent
+                                            </a>
+                                        @endif
+                                        <a href="{{ route('download', ['application' => $application->slug, 'version' => $ver->id]) }}"
+                                           class="haxmac-btn-view-pill !text-[11px] !py-1 !px-2.5"
+                                           title="Download v{{ $ver->version }}">
+                                            Download
+                                        </a>
+                                    </div>
+                                </div>
+                            @endforeach
+
+                            @if($application->versions->count() > 4)
+                                <button type="button"
+                                        @click="showAllVersions = !showAllVersions"
+                                        class="w-full mt-2 pt-2 text-center text-xs font-semibold text-[#0071E3] dark:text-sky-400 hover:underline cursor-pointer flex items-center justify-center gap-1">
+                                    <span x-text="showAllVersions ? 'Show fewer versions' : 'Show all {{ $application->versions->count() }} versions &rsaquo;'"></span>
+                                </button>
+                            @endif
+                        @else
+                            <div class="flex items-center justify-between gap-3 py-2.5 px-1">
+                                <div class="min-w-0 flex-1">
+                                    <div class="flex items-center gap-2">
+                                        <span class="text-[13px] font-bold font-mono text-[#1D1D1F] dark:text-white">v{{ $application->version ?? '1.0' }}</span>
+                                        <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 bg-emerald-500/15 border border-emerald-500/30 px-1.5 py-0.5 rounded-md leading-none">Latest</span>
+                                    </div>
+                                    <p class="text-[11px] text-[#6E6E73] dark:text-[#8A8F98] mt-0.5 truncate">
+                                        <span>{{ $application->updated_at->format('M j, Y') }}</span>
+                                        @if($application->formatted_size)
+                                            <span>·</span>
+                                            <span>{{ $application->formatted_size }} MB</span>
+                                        @endif
+                                    </p>
+                                </div>
+                                <a href="{{ route('download', $application->slug) }}" class="haxmac-btn-view-pill !text-[11px] !py-1 !px-2.5">
+                                    Download
+                                </a>
+                            </div>
+                        @endif
+                    </div>
+                </div>
             </div>
         </div>
 
