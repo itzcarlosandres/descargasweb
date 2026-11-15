@@ -384,84 +384,54 @@
 
     /* HaxMac .home-hero Component Specification */
     .home-hero {
-        display: grid;
         position: relative;
-        align-items: center;
-        gap: 40px;
-        grid-template-columns: minmax(0px, 1.25fr) minmax(0px, 1fr);
-        grid-template-rows: 1fr;
-        padding: 42px;
-        margin-top: 2px;
-        margin-bottom: 28px;
-        font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-        font-size: 16.5px;
-        line-height: 1.625;
-        color: #ffffff;
-        background-color: #0b0b0c;
-        border-radius: 20px;
-        box-shadow: rgba(0, 0, 0, 0.5) 0px 6px 18px 0px, rgba(0, 0, 0, 0.46) 0px 20px 44px 0px;
-        overflow: hidden;
-        cursor: default;
+        z-index: 20;
+        font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        font-size: 15px;
+        line-height: 22.5px;
+        text-align: center;
+        color: var(--text, #f5f5f7);
+        padding: 52px 0px 4px 0px;
+        cursor: crosshair;
         transition: all 0.3s ease;
-    }
-
-    .home-hero::before {
-        content: "";
-        display: block;
-        position: absolute;
-        width: 380px;
-        height: 380px;
-        top: -100px;
-        right: -60px;
-        background-color: rgba(0, 113, 227, 0.3);
-        color: rgb(255, 255, 255);
-        font-size: 16.5px;
-        font-weight: 400;
-        border-radius: 50%;
-        border: 0px none rgb(255, 255, 255);
-        opacity: 1;
-        filter: blur(85px);
-        pointer-events: none;
-        z-index: 1;
-    }
-
-    @media (max-width: 992px) {
-        .home-hero {
-            grid-template-columns: 1fr;
-            gap: 32px;
-            padding: 28px 24px;
-        }
     }
 
     .home-hero .hero-main {
         position: relative;
         z-index: 2;
+        max-width: 780px;
+        margin: 0 auto;
+        text-align: center;
     }
 
     .home-hero .hero-main h1 {
-        font-family: var(--font-heading) !important;
-        font-size: 2.25rem;
+        font-family: var(--font-heading, inherit) !important;
+        font-size: clamp(2rem, 3.8vw, 2.75rem);
         font-weight: 800;
         line-height: 1.15;
         letter-spacing: -0.025em;
         color: #ffffff;
-        margin-bottom: 10px;
-        max-width: 580px;
+        margin: 0 auto 12px;
+        text-align: center;
     }
 
     @media (max-width: 640px) {
+        .home-hero {
+            padding: 32px 0px 4px 0px;
+        }
         .home-hero .hero-main h1 {
-            font-size: 1.75rem;
+            font-size: 1.85rem;
             line-height: 1.2;
         }
     }
 
     .home-hero .hero-main p {
-        font-size: 15px;
+        font-size: 15.5px;
         line-height: 1.5;
         color: #A1A1A6;
-        margin-bottom: 24px;
-        max-width: 540px;
+        margin: 0 auto 24px;
+        max-width: 580px;
+        text-align: center;
     }
 
     .home-hero .hero-search {
@@ -470,8 +440,9 @@
         background: #ffffff;
         border-radius: 9999px;
         padding: 5px 6px 5px 18px;
-        margin-bottom: 22px;
+        margin: 0 auto 20px;
         max-width: 480px;
+        width: 100%;
         box-shadow: 0 4px 18px rgba(0, 0, 0, 0.28);
         transition: box-shadow 0.2s ease;
     }
@@ -529,8 +500,10 @@
         display: flex;
         flex-wrap: wrap;
         align-items: center;
+        justify-content: center;
         gap: 8px;
         font-size: 12px;
+        margin: 0 auto;
     }
 
     .home-hero .hero-chips-label {
@@ -2424,7 +2397,7 @@ html:not(.dark) .badge-surface:hover {
     font-size: 15px;
     line-height: 22.5px;
     color: var(--text, #f5f5f7);
-    margin: 36px 0px 0px 0px;
+    margin: 44px 0px 0px 0px;
     transition: all 0.3s ease;
 }
 

@@ -32,15 +32,15 @@
     @endsection
 
     <div class="container-app pt-3 sm:pt-4 pb-12">
-        <section class="home-hero has-stats grid relative items-center gap-6 lg:gap-10 grid-cols-1 lg:grid-cols-[minmax(0px,_1.25fr)_minmax(0px,_1fr)] p-5 sm:p-7 lg:p-[42px] mt-0.5 mb-7 text-[16.5px] leading-relaxed text-[#ffffff] bg-[#0b0b0c] rounded-[20px] shadow-[rgba(0,_0,_0,_0.5)_0px_6px_18px_0px,_rgba(0,_0,_0,_0.46)_0px_20px_44px_0px] overflow-hidden cursor-default" role="region" aria-label="Discover the best free Mac apps &amp; games">
+        <section class="home-hero" role="region" aria-label="Discover the best free Mac apps &amp; games">
             <div class="hero-main">
-                <h1 class="font-heading font-bricolage text-2xl sm:text-3xl lg:text-[2.25rem] font-extrabold tracking-tight" style="font-family: 'Bricolage Grotesque', sans-serif !important;">
+                <h1 class="text-3xl sm:text-4xl lg:text-[44px] font-extrabold tracking-tight text-white mb-3 leading-tight" style="font-family: 'Bricolage Grotesque', -apple-system, sans-serif !important;">
                     {{ setting('site_tagline', 'Discover the best free Mac apps & games') }}
                 </h1>
-                <p class="text-sm sm:text-[15px] text-[#A1A1A6] mb-5 sm:mb-6 max-w-xl">
+                <p class="text-sm sm:text-base text-[#A1A1A6] mb-6 max-w-xl mx-auto leading-relaxed">
                     {{ setting('site_description', 'Curated, fast and safe downloads for macOS — updated daily.') }}
                 </p>
-                <form class="hero-search w-full max-w-full lg:max-w-[480px]" role="search" method="get" action="{{ route('search') }}">
+                <form class="hero-search" role="search" method="get" action="{{ route('search') }}">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                         <circle cx="11" cy="11" r="7"></circle>
                         <path d="m21 21-4.3-4.3"></path>
@@ -48,7 +48,7 @@
                     <input type="search" name="s" aria-label="Search apps and games" placeholder="Search apps &amp; games…" value="{{ request('s', request('q', '')) }}">
                     <button type="submit">Search</button>
                 </form>
-                <div class="hero-chips flex flex-wrap items-center gap-1.5 sm:gap-2 text-xs">
+                <div class="hero-chips">
                     <span class="hero-chips-label">Popular</span>
                     <a href="{{ route('category', 'media-design') }}">Media &amp; Design</a>
                     <a href="{{ route('category', 'system-utilities') }}">System Utilities</a>
@@ -56,33 +56,6 @@
                     <a href="{{ route('category', 'productivity-business') }}">Productivity &amp; Business</a>
                     <a href="{{ route('popular') }}">Editor's Choice</a>
                     <a href="{{ route('category', 'mobile-tools') }}">Mobile Tools</a>
-                </div>
-            </div>
-
-            @php
-                $totDownloads = (int) ($stats['total_downloads'] ?? 0);
-                if ($totDownloads >= 1000000) {
-                    $formattedTotal = number_format($totDownloads / 1000000, 1) . 'M';
-                } elseif ($totDownloads >= 1000) {
-                    $formattedTotal = number_format($totDownloads / 1000, 1) . 'K';
-                } else {
-                    $formattedTotal = number_format($totDownloads);
-                }
-                $totalAppsReal = $stats['total_apps'] ?? \App\Models\Application::published()->count();
-                $updatedWeekReal = $stats['updated_this_week'] ?? \App\Models\Application::published()->where('updated_at', '>=', now()->subWeek())->count();
-            @endphp
-            <div class="hero-stats grid grid-cols-3 lg:flex lg:flex-col relative z-[1] py-4 px-3 sm:py-5 sm:px-6 font-sans text-center lg:text-left text-[#ffffff] bg-[#ffffff]/[0.06] border border-[#ffffff]/10 rounded-2xl backdrop-blur-md shadow-[0_8px_32px_rgba(0,0,0,0.25)] gap-1 sm:gap-2 lg:gap-0">
-                <div class="hero-stat pr-1.5 sm:pr-3 lg:pr-0 border-r border-white/10 lg:border-r-0 lg:border-b lg:border-white/10 pb-0 lg:pb-4 lg:mb-4">
-                    <span class="hero-stat-v block font-mono text-lg sm:text-2xl lg:text-[28.8px] font-semibold leading-tight lg:leading-relaxed tracking-tight text-[#ffffff]">{{ number_format($totalAppsReal) }}</span>
-                    <span class="hero-stat-l text-[10px] sm:text-xs lg:text-[13px] text-[#A1A1A6] uppercase tracking-wider block mt-0.5 sm:mt-1">Apps &amp; games</span>
-                </div>
-                <div class="hero-stat px-1.5 sm:px-3 lg:px-0 border-r border-white/10 lg:border-r-0 lg:border-b lg:border-white/10 pb-0 lg:pb-4 lg:mb-4">
-                    <span class="hero-stat-v block font-mono text-lg sm:text-2xl lg:text-[28.8px] font-semibold leading-tight lg:leading-relaxed tracking-tight text-[#ffffff]">{{ $formattedTotal }}</span>
-                    <span class="hero-stat-l text-[10px] sm:text-xs lg:text-[13px] text-[#A1A1A6] uppercase tracking-wider block mt-0.5 sm:mt-1">Downloads</span>
-                </div>
-                <div class="hero-stat pl-1.5 sm:pl-3 lg:pl-0">
-                    <span class="hero-stat-v block font-mono text-lg sm:text-2xl lg:text-[28.8px] font-semibold leading-tight lg:leading-relaxed tracking-tight text-[#ffffff]">{{ number_format($updatedWeekReal) }}</span>
-                    <span class="hero-stat-l text-[10px] sm:text-xs lg:text-[13px] text-[#A1A1A6] uppercase tracking-wider block mt-0.5 sm:mt-1">Updated weekly</span>
                 </div>
             </div>
         </section>
