@@ -2,6 +2,10 @@
     @section('title', (isset($app) && $app->exists) ? 'Editar: ' . $app->name : 'Publicar Nuevo Programa')
     @section('header', (isset($app) && $app->exists) ? 'Editar Programa' : 'Publicar Nuevo Programa')
 
+    @php
+        $activeAiProvider = \App\Models\Setting::get('ai_provider', 'gemini') === 'deepseek' ? 'DeepSeek' : 'Gemini';
+    @endphp
+
     <div x-data="{
         name: '{{ addslashes(old('name', $app->name ?? '')) }}',
         slug: '{{ addslashes(old('slug', $app->slug ?? '')) }}',
@@ -92,7 +96,7 @@
         aiNotification: null,
 
         async generateWithAi() {
-            if (!confirm('¿Deseas generar la descripción enriquecida (412 palabras en inglés) y 7 características con Gemini 2.5?')) return;
+            if (!confirm('¿Deseas generar la descripción enriquecida y características con {{ $activeAiProvider }}?')) return;
             this.generatingAi = true;
             this.aiNotification = null;
             try {
@@ -359,7 +363,7 @@
                                             </svg>
                                         </div>
                                         <div>
-                                            <span class="text-xs font-bold text-white block">Asistente Editorial Gemini 2.5</span>
+                                            <span class="text-xs font-bold text-white block">Asistente Editorial {{ $activeAiProvider }}</span>
                                             <span class="text-[11px] text-[#A8A199]">Genera ~4 renglones con SEO interno a categorías y 7 características de alto impacto</span>
                                         </div>
                                     </div>
@@ -373,7 +377,7 @@
                                             <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                                             <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
                                         </svg>
-                                        <span x-text="generatingAi ? 'Generando con Gemini...' : '✨ Generar con Gemini 2.5'"></span>
+                                        <span x-text="generatingAi ? 'Generando con {{ $activeAiProvider }}...' : '✨ Generar con {{ $activeAiProvider }}'"></span>
                                     </button>
                                 </div>
 

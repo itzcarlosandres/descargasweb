@@ -41,11 +41,11 @@ class ContentGeneratorService
      */
     public function generateAppContent(
         string $name,
-        string $category = 'Utilities',
-        string $version = '1.0',
-        string $shortDesc = '',
-        string $scrapedDesc = '',
-        string $categorySlug = ''
+        ?string $category = null,
+        ?string $version = null,
+        ?string $shortDesc = null,
+        ?string $scrapedDesc = null,
+        ?string $categorySlug = null
     ): ?array {
         $provider = $this->getActiveProvider();
 

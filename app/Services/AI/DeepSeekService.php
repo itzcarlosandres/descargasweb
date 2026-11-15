@@ -126,11 +126,11 @@ class DeepSeekService
      */
     public function generateAppContent(
         string $name,
-        string $category = 'Utilities',
-        string $version = '1.0',
-        string $shortDesc = '',
-        string $scrapedDesc = '',
-        string $categorySlug = ''
+        ?string $category = null,
+        ?string $version = null,
+        ?string $shortDesc = null,
+        ?string $scrapedDesc = null,
+        ?string $categorySlug = null
     ): ?array {
         $apiKey = $this->getApiKey();
         if (empty($apiKey)) {
@@ -150,8 +150,9 @@ class DeepSeekService
             $featuresCount = 7;
         }
 
-        $categoryName = $category ?: 'Utilities';
-        $categorySlug = $categorySlug ?: Str::slug($categoryName);
+        $categoryName = ! empty($category) ? $category : 'Utilities';
+        $versionStr = ! empty($version) ? $version : '1.0';
+        $categorySlug = ! empty($categorySlug) ? $categorySlug : Str::slug($categoryName);
         $categoryUrl = "/category/{$categorySlug}";
 
         // Clean scraped description from HTML tags
@@ -159,6 +160,7 @@ class DeepSeekService
         if (strlen($cleanScraped) > 1200) {
             $cleanScraped = substr($cleanScraped, 0, 1200).'...';
         }
+        $shortDescStr = ! empty($shortDesc) ? trim(strip_tags($shortDesc)) : '';
 
         $systemPrompt = <<<'SYS'
 You are an expert macOS software editor and copywriter.
@@ -172,8 +174,8 @@ Generate concise, SEO-optimized editorial content in English for this macOS soft
 - Application Name: {$name}
 - Category: {$categoryName}
 - Category URL: {$categoryUrl}
-- Version: {$version}
-- Context: {$shortDesc}
+- Version: {$versionStr}
+- Context: {$shortDescStr}
 - Scraped Reference: {$cleanScraped}
 
 STRICT REQUIREMENTS:

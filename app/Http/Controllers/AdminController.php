@@ -970,7 +970,7 @@ class AdminController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => '¡Contenido generado exitosamente con Gemini 2.5!',
+            'message' => '¡Contenido generado exitosamente con '.($aiGenerator->getActiveProvider() === 'deepseek' ? 'DeepSeek' : 'Gemini').'!',
             'description' => $content['description'],
             'features' => $content['features'],
         ]);

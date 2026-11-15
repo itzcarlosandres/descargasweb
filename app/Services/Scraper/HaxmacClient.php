@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Log;
 
 class HaxmacClient
 {
-    protected string $baseUrl = 'https://haxmac.to';
+    protected string $baseUrl = 'https://haxmac.cc';
 
     protected array $userAgents = [
         'Mozilla/5.0 (Macintosh; Intel Mac OS X 14_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.6 Safari/605.1.15',
