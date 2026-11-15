@@ -89,7 +89,7 @@
 
         <!-- Top Banners: Popular This Week (Exact Haxmac Style) -->
         @if(!empty($heroBanners) && $heroBanners->isNotEmpty())
-        <section class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 mb-8" aria-label="Popular this week banners">
+        <section class="featured-cards mb-10" aria-label="Popular this week banners">
             @foreach($heroBanners as $bannerApp)
                 <x-haxmac-hero-banner :app="$bannerApp" :index="$loop->index" />
             @endforeach
@@ -98,21 +98,20 @@
 
         <!-- Section 1: New & Updated (Unified Container 3x2 Grid) -->
         @if(!empty($newAndUpdated) && $newAndUpdated->isNotEmpty())
-        <section class="mb-8" aria-label="New & Updated applications">
-            <div class="flex items-center justify-between mb-3 px-1">
-                <h2 class="text-lg sm:text-xl font-black text-[#1D1D1F] dark:text-white tracking-tight">
+        <section class="mb-10" aria-label="New & Updated applications">
+            <div class="flex items-center justify-between mb-3.5 px-1">
+                <h2 class="text-[19px] font-bold text-white tracking-tight">
                     New &amp; Updated
                 </h2>
-                <a href="{{ route('new') }}" class="text-xs sm:text-[13px] font-semibold text-sky-500 hover:text-sky-400 transition-colors flex items-center gap-1">
+                <a href="{{ route('new') }}" class="text-[13px] font-semibold text-sky-400 hover:text-sky-300 transition-colors flex items-center gap-1">
                     <span>See all</span>
-                    <span>&rsaquo;</span>
+                    <span class="text-xs">&rsaquo;</span>
                 </a>
             </div>
 
-            <!-- Unified Dark Box Container with 3-column Grid (Dark Haxmac Theme Forzado) -->
-            <div style="background-color: #12141a !important; border-color: #1e222d !important;"
-                 class="border rounded-[24px] p-3 sm:p-4 shadow-[0_12px_40px_rgba(0,0,0,0.6)]">
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 sm:gap-3">
+            <!-- Unified Dark Box Container with 3-column Grid (Haxmac System) -->
+            <div class="haxmac-box-container">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-3.5 sm:gap-y-4">
                     @foreach($newAndUpdated as $app)
                         <x-haxmac-app-row :app="$app" />
                     @endforeach
@@ -124,20 +123,19 @@
         <!-- Section 2: Popular this week (Ranking 1..6) -->
         @if(!empty($popularWeek) && $popularWeek->isNotEmpty())
         <section class="mb-10" aria-label="Popular this week leaderboard">
-            <div class="flex items-center justify-between mb-3 px-1">
-                <h2 class="text-lg sm:text-xl font-black text-white tracking-tight">
+            <div class="flex items-center justify-between mb-3.5 px-1">
+                <h2 class="text-[19px] font-bold text-white tracking-tight">
                     Popular this week
                 </h2>
-                <a href="{{ route('popular') }}" class="text-xs sm:text-[13px] font-semibold text-sky-400 hover:text-sky-300 transition-colors flex items-center gap-1">
+                <a href="{{ route('popular') }}" class="text-[13px] font-semibold text-sky-400 hover:text-sky-300 transition-colors flex items-center gap-1">
                     <span>See all</span>
-                    <span>&rsaquo;</span>
+                    <span class="text-xs">&rsaquo;</span>
                 </a>
             </div>
 
-            <!-- Unified Dark Box Container with 3-column Grid & Numbers 1..6 (Dark Haxmac Theme Forzado) -->
-            <div style="background-color: #12141a !important; border-color: #1e222d !important;"
-                 class="border rounded-[24px] p-3 sm:p-4 shadow-[0_12px_40px_rgba(0,0,0,0.6)]">
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 sm:gap-3">
+            <!-- Unified Dark Box Container with 3-column Grid & Numbers 1..6 (Haxmac System) -->
+            <div class="haxmac-box-container">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-3.5 sm:gap-y-4">
                     @foreach($popularWeek as $app)
                         <x-haxmac-rank-row :app="$app" :rank="$loop->iteration" />
                     @endforeach

@@ -21,7 +21,46 @@
     --color-warning: #FEBC2E;
     --color-danger: #FF5F57;
 
-    --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    /* HaxMac Brand Colors (Blue spectrum) */
+    --color-brand-50: oklch(0.9665 0.023 220.7);
+    --color-brand-100: oklch(0.936 0.0374 231.9);
+    --color-brand-200: oklch(0.8944 0.0572 240.5);
+    --color-brand-300: oklch(0.8252 0.0944 244);
+    --color-brand-400: oklch(0.7319 0.1469 247);
+    --color-brand-500: oklch(0.678 0.1765 250.5);
+    --color-brand-600: oklch(0.5229 0.1583 252.4);
+    --color-brand-700: oklch(0.4267 0.1404 255);
+    --color-brand-800: oklch(0.3278 0.1211 257.9);
+    --color-brand-900: oklch(0.2274 0.0939 260.2);
+    --color-brand-950: oklch(0.1357 0.0721 263.5);
+
+    /* HaxMac Secondary Colors (Magenta spectrum) */
+    --color-secondary-50: oklch(0.958 0.0373 325.9);
+    --color-secondary-100: oklch(0.9266 0.0666 326.1);
+    --color-secondary-200: oklch(0.886 0.1065 326.4);
+    --color-secondary-300: oklch(0.8307 0.1323 331.1);
+    --color-secondary-400: oklch(0.7401 0.1447 330.7);
+    --color-secondary-500: oklch(0.5808 0.1574 330.8);
+    --color-secondary-600: oklch(0.5199 0.1454 330.8);
+    --color-secondary-700: oklch(0.4192 0.1329 330.4);
+    --color-secondary-800: oklch(0.3196 0.1188 330.7);
+    --color-secondary-900: oklch(0.2238 0.1019 330.2);
+    --color-secondary-950: oklch(0.1419 0.0642 331.6);
+
+    /* HaxMac Neutral Colors (Slate spectrum) */
+    --color-neutral-50: oklch(0.9704 0.0013 286.4);
+    --color-neutral-100: oklch(0.9406 0.0027 286.3);
+    --color-neutral-200: oklch(0.9012 0.0027 286.3);
+    --color-neutral-300: oklch(0.8303 0.0028 286.3);
+    --color-neutral-400: oklch(0.7389 0.0043 286.3);
+    --color-neutral-500: oklch(0.6307 0.003 286.3);
+    --color-neutral-600: oklch(0.5215 0.0031 286.3);
+    --color-neutral-700: oklch(0.4209 0.0033 286.3);
+    --color-neutral-800: oklch(0.3215 0.0017 286.3);
+    --color-neutral-900: oklch(0.2186 0.0039 286.1);
+    --color-neutral-950: oklch(0.1291 0.0026 286);
+
+    --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     --font-mono: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     --font-heading: "Bricolage Grotesque", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 
@@ -29,6 +68,12 @@
     --radius-md: 12px;
     --radius-lg: 16px;
     --radius-xl: 20px;
+    --radius-3xl: 1.375rem;
+
+    --shadow-haxmac-xs: rgba(255, 255, 255, 0.1) 0px 0px 0px 1px inset;
+    --shadow-haxmac-lg: rgba(255, 255, 255, 0.09) 0px 0px 0px 0.5px inset, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px, rgba(0, 0, 0, 0.07) 0px 4px 12px 0px;
+    --shadow-haxmac-xl: rgba(255, 255, 255, 0.1) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0.3) 0px 1px 2px 0px, rgba(0, 0, 0, 0.22) 0px 4px 18px 0px;
+    --shadow-haxmac-2xl: rgba(255, 255, 255, 0.28) 0px 0px 0px 1px, rgba(0, 0, 0, 0.3) 0px 18px 40px 0px;
 }
 
 :root {
@@ -2366,6 +2411,185 @@ html:not(.dark) .badge-surface:hover {
     box-shadow: 0 2px 8px rgba(245, 158, 11, 0.4) !important;
     line-height: 1.2 !important;
 }
+
+/* ==========================================================================
+   Haxmac Pixel-Perfect Design System & Components
+   ========================================================================== */
+
+.featured-cards {
+    display: grid;
+    gap: 20px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 15px;
+    line-height: 22.5px;
+    color: var(--text, #f5f5f7);
+    margin: 36px 0px 0px 0px;
+    transition: all 0.3s ease;
+}
+
+@media (max-width: 960px) {
+    .featured-cards {
+        grid-template-columns: 1fr;
+    }
+}
+
+.haxmac-hero-card {
+    position: relative;
+    overflow: hidden;
+    height: 236px;
+    border-radius: 1.375rem; /* 22px */
+    padding: 24px 28px;
+    box-shadow: rgba(255, 255, 255, 0.28) 0px 0px 0px 1px, rgba(0, 0, 0, 0.3) 0px 18px 40px 0px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.haxmac-hero-card:hover {
+    transform: translateY(-2px);
+    box-shadow: rgba(255, 255, 255, 0.38) 0px 0px 0px 1px, rgba(0, 0, 0, 0.45) 0px 22px 48px 0px;
+}
+
+.haxmac-hero-card-magenta {
+    background: radial-gradient(110% 110% at 20% 20%, oklch(0.5808 0.1574 330.8) 0%, oklch(0.3196 0.1188 330.7) 48%, oklch(0.1419 0.0642 331.6) 100%);
+}
+
+.haxmac-hero-card-blue {
+    background: radial-gradient(110% 110% at 20% 20%, oklch(0.5229 0.1583 252.4) 0%, oklch(0.3278 0.1211 257.9) 48%, oklch(0.1357 0.0721 263.5) 100%);
+}
+
+.haxmac-hero-icon-box {
+    position: absolute;
+    right: 28px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 104px;
+    height: 104px;
+    border-radius: 24px;
+    background-color: #121318;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    padding: 8px;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.06);
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.haxmac-hero-card:hover .haxmac-hero-icon-box {
+    transform: translateY(-50%) scale(1.06) rotate(1deg);
+}
+
+.haxmac-hero-icon-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 18px;
+}
+
+.haxmac-btn-view-white {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    border-radius: 9999px;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 6px 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    transition: background-color 0.2s, transform 0.15s;
+    cursor: pointer;
+    text-decoration: none;
+    line-height: 1.4;
+}
+
+.haxmac-btn-view-white:hover {
+    background-color: #f0f0f2 !important;
+    transform: scale(1.03);
+}
+
+.haxmac-btn-view-white:active {
+    transform: scale(0.97);
+}
+
+/* Haxmac Unified Box Container */
+.haxmac-box-container {
+    background-color: oklch(0.1291 0.0026 286) !important;
+    border: 1px solid rgba(255, 255, 255, 0.07) !important;
+    box-shadow: rgba(255, 255, 255, 0.09) 0px 0px 0px 0.5px inset, rgba(0, 0, 0, 0.4) 0px 10px 30px 0px !important;
+    border-radius: 1.375rem !important; /* 22px */
+    padding: 24px 28px !important;
+}
+
+/* Haxmac App Row inside Box */
+.haxmac-item-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 7px 8px;
+    border-radius: 14px;
+    transition: background-color 0.18s ease;
+    background: transparent;
+}
+
+.haxmac-item-row:hover {
+    background-color: rgba(255, 255, 255, 0.04);
+}
+
+.haxmac-item-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 13px;
+    background-color: oklch(0.2186 0.0039 286.1);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+    padding: 2px;
+    flex-shrink: 0;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease;
+}
+
+.haxmac-item-row:hover .haxmac-item-icon {
+    transform: scale(1.04);
+}
+
+.haxmac-item-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 11px;
+}
+
+.haxmac-btn-view-pill {
+    background-color: oklch(0.2274 0.0939 260.2 / 0.4) !important;
+    color: oklch(0.7319 0.1469 247) !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    padding: 4px 14px !important;
+    border-radius: 9999px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    transition: all 0.2s ease !important;
+    text-decoration: none !important;
+    flex-shrink: 0 !important;
+    line-height: 1.4 !important;
+}
+
+.haxmac-btn-view-pill:hover {
+    background-color: oklch(0.3278 0.1211 257.9 / 0.6) !important;
+    color: #ffffff !important;
+    transform: scale(1.04);
+}
+
 .vip-subtext {
     font-size: 12px !important;
     color: #A89E90 !important;
