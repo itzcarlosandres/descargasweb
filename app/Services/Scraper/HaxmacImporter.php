@@ -19,6 +19,7 @@ class HaxmacImporter
     use AppResolverTrait;
 
     protected GeminiService $geminiService;
+
     protected ContentGeneratorService $aiContentGenerator;
 
     public function __construct(
@@ -219,7 +220,6 @@ class HaxmacImporter
      *
      * @param  int  $limit  Number of new apps to import
      * @param  bool  $asDraft  Whether to save as draft (published = false)
-     * @param  bool  $downloadImages
      * @return array{imported: int, next_page: int, items: array}
      */
     public function importBacklogBatch(int $limit = 10, bool $asDraft = true, bool $downloadImages = true): array
@@ -281,7 +281,6 @@ class HaxmacImporter
             'items' => $items,
         ];
     }
-
 
     /**
      * Scan recent HaxMac pages and return only applications that exist locally with a newer version available

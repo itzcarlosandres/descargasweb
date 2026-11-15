@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 class Application extends Model
@@ -86,17 +87,16 @@ class Application extends Model
      * Get automatically ranked trending/popular apps for the current week.
      * Combines 7-day download logs, freshness/update bonus, popularity flags, and all-time downloads.
      *
-     * @param int $limit
-     * @param array<int> $excludeIds
-     * @return \Illuminate\Database\Eloquent\Collection<int, \App\Models\Application>
+     * @param  array<int>  $excludeIds
+     * @return Collection<int, Application>
      */
     public static function getPopularThisWeek(int $limit = 8, array $excludeIds = []): Collection
     {
         $since = now()->subDays(7);
 
         // 1. Real download logs in the past 7 days
-        $weeklyDownloads = \Illuminate\Support\Facades\DB::table('downloads')
-            ->select('application_id', \Illuminate\Support\Facades\DB::raw('count(*) as count'))
+        $weeklyDownloads = DB::table('downloads')
+            ->select('application_id', DB::raw('count(*) as count'))
             ->where('downloaded_at', '>=', $since)
             ->groupBy('application_id')
             ->pluck('count', 'application_id');

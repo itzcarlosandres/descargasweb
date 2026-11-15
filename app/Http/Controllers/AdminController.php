@@ -9,6 +9,8 @@ use App\Models\Review;
 use App\Models\SearchLog;
 use App\Models\Setting;
 use App\Models\User;
+use App\Services\AI\ContentGeneratorService;
+use App\Services\AI\DeepSeekService;
 use App\Services\AI\GeminiService;
 use App\Services\LinkHealth\AutoLinkHealerService;
 use App\Services\LinkHealth\LinkHealthCheckerService;
@@ -758,7 +760,7 @@ class AdminController extends Controller
     /**
      * Test DeepSeek API connection
      */
-    public function testDeepSeek(Request $request, \App\Services\AI\DeepSeekService $deepSeekService): JsonResponse
+    public function testDeepSeek(Request $request, DeepSeekService $deepSeekService): JsonResponse
     {
         $apiKey = $request->input('api_key');
         $model = $request->input('model');
@@ -938,15 +940,15 @@ class AdminController extends Controller
     /**
      * Regenerate Application description and 7 features using active AI (DeepSeek or Gemini)
      */
-    public function generateAiContent(Application $application, \App\Services\AI\ContentGeneratorService $aiGenerator): JsonResponse
+    public function generateAiContent(Application $application, ContentGeneratorService $aiGenerator): JsonResponse
     {
         $content = $aiGenerator->generateAppContent(
             name: $application->name,
-            category: $application->category?->name,
-            version: $application->version,
-            shortDesc: $application->short_description,
-            scrapedDesc: $application->description,
-            categorySlug: $application->category?->slug
+            category: $application->category?->name ?? 'Utilities',
+            version: $application->version ?? '1.0',
+            shortDesc: $application->short_description ?? '',
+            scrapedDesc: $application->description ?? '',
+            categorySlug: $application->category?->slug ?? ''
         );
 
         if (! $content) {

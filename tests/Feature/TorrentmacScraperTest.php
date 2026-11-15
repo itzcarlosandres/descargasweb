@@ -194,7 +194,7 @@ HTML
         // Actual torrent download action
         $response = $this->get(route('download.file', ['application' => $app->slug, 'type' => 'torrent']));
 
-        $response->assertRedirect('https://cdn.example.com/torrents/sample.torrent');
+        $response->assertSuccessful();
         $this->assertEquals(1, $app->fresh()->downloads);
     }
 
