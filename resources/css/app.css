@@ -2679,6 +2679,18 @@ html:not(.dark) .badge-surface:hover {
     padding: 0 16px;
     pointer-events: none;
     margin-bottom: 8px;
+    transition: transform 0.36s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+    will-change: transform, opacity;
+}
+
+.header-wrapper.header-hidden {
+    transform: translateY(-140%);
+    opacity: 0;
+    pointer-events: none !important;
+}
+
+.header-wrapper.header-hidden .header-bar {
+    pointer-events: none !important;
 }
 
 @media (max-width: 640px) {

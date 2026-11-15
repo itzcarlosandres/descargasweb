@@ -1,4 +1,41 @@
-<header class="header-wrapper" role="banner" x-data="{ mobileOpen: false, searchOpen: false }">
+<header class="header-wrapper"
+        role="banner"
+        x-data="{
+            mobileOpen: false,
+            searchOpen: false,
+            scrolledDown: false,
+            lastScrollY: 0,
+            handleScroll() {
+                const currentScrollY = window.pageYOffset || document.documentElement.scrollTop;
+
+                // Si el menú móvil o buscador están abiertos, no ocultar
+                if (this.mobileOpen || this.searchOpen) {
+                    this.scrolledDown = false;
+                    return;
+                }
+
+                // Cerca del tope de la página, mantener siempre visible
+                if (currentScrollY < 60) {
+                    this.scrolledDown = false;
+                    this.lastScrollY = currentScrollY;
+                    return;
+                }
+
+                // Scroll hacia abajo: ocultar suavemente (umbral de 6px para estabilidad)
+                if (currentScrollY > this.lastScrollY + 6) {
+                    this.scrolledDown = true;
+                }
+                // Scroll hacia arriba: reaparecer inmediatamente
+                else if (currentScrollY < this.lastScrollY - 6) {
+                    this.scrolledDown = false;
+                }
+
+                this.lastScrollY = Math.max(0, currentScrollY);
+            }
+        }"
+        x-init="lastScrollY = window.pageYOffset || 0"
+        @scroll.window.passive="handleScroll()"
+        :class="{ 'header-hidden': scrolledDown }">
     <div class="header-bar">
         <!-- Left Section: Traffic Lights & Branding -->
         <div class="flex items-center gap-3.5 sm:gap-4 shrink-0">
