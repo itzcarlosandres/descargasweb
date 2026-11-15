@@ -87,32 +87,78 @@
             </div>
         </section>
 
-        <!-- Featured Section Header & 4 Cards Grid -->
-        <div class="mb-6">
-            <div class="flex items-center gap-2 mb-3.5">
-                <span class="w-2.5 h-2.5 rounded-[3px] bg-primary inline-block"></span>
-                <h2 class="font-heading text-xs font-bold text-[#1C1814] dark:text-white tracking-wider uppercase">Featured</h2>
-            </div>
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-3.5 sm:gap-4">
-                @foreach($featured as $app)
-                    <x-featured-card :app="$app" :position="$loop->iteration" />
-                @endforeach
-            </div>
-        </div>
+        <!-- Top Banners: Popular This Week (Exact Haxmac Style) -->
+        @if(!empty($heroBanners) && $heroBanners->isNotEmpty())
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 mb-8" aria-label="Popular this week banners">
+            @foreach($heroBanners as $bannerApp)
+                <x-haxmac-hero-banner :app="$bannerApp" :index="$loop->index" />
+            @endforeach
+        </section>
+        @endif
 
-        <!-- Latest Releases (Newly Added Applications) -->
-        <div class="space-y-4 mb-8">
-            <div class="flex items-center justify-between mb-1">
+        <!-- Section 1: New & Updated (Unified Container 3x2 Grid) -->
+        @if(!empty($newAndUpdated) && $newAndUpdated->isNotEmpty())
+        <section class="mb-8" aria-label="New & Updated applications">
+            <div class="flex items-center justify-between mb-3 px-1">
+                <h2 class="text-lg sm:text-xl font-black text-[#1D1D1F] dark:text-white tracking-tight">
+                    New &amp; Updated
+                </h2>
+                <a href="{{ route('new') }}" class="text-xs sm:text-[13px] font-semibold text-sky-500 hover:text-sky-400 transition-colors flex items-center gap-1">
+                    <span>See all</span>
+                    <span>&rsaquo;</span>
+                </a>
+            </div>
+
+            <!-- Unified Dark Box Container with 3-column Grid (Dark Haxmac Theme Forzado) -->
+            <div style="background-color: #12141a !important; border-color: #1e222d !important;"
+                 class="border rounded-[24px] p-3 sm:p-4 shadow-[0_12px_40px_rgba(0,0,0,0.6)]">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 sm:gap-3">
+                    @foreach($newAndUpdated as $app)
+                        <x-haxmac-app-row :app="$app" />
+                    @endforeach
+                </div>
+            </div>
+        </section>
+        @endif
+
+        <!-- Section 2: Popular this week (Ranking 1..6) -->
+        @if(!empty($popularWeek) && $popularWeek->isNotEmpty())
+        <section class="mb-10" aria-label="Popular this week leaderboard">
+            <div class="flex items-center justify-between mb-3 px-1">
+                <h2 class="text-lg sm:text-xl font-black text-white tracking-tight">
+                    Popular this week
+                </h2>
+                <a href="{{ route('popular') }}" class="text-xs sm:text-[13px] font-semibold text-sky-400 hover:text-sky-300 transition-colors flex items-center gap-1">
+                    <span>See all</span>
+                    <span>&rsaquo;</span>
+                </a>
+            </div>
+
+            <!-- Unified Dark Box Container with 3-column Grid & Numbers 1..6 (Dark Haxmac Theme Forzado) -->
+            <div style="background-color: #12141a !important; border-color: #1e222d !important;"
+                 class="border rounded-[24px] p-3 sm:p-4 shadow-[0_12px_40px_rgba(0,0,0,0.6)]">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 sm:gap-3">
+                    @foreach($popularWeek as $app)
+                        <x-haxmac-rank-row :app="$app" :rank="$loop->iteration" />
+                    @endforeach
+                </div>
+            </div>
+        </section>
+        @endif
+
+        <!-- Catalog Exploration (Newly Added Applications & Pagination) -->
+        <div class="space-y-4 mb-8 pt-2 border-t border-[#E5E7EB] dark:border-[#1e222d]">
+            <div class="flex items-center justify-between mb-1 pt-4">
                 <div class="flex items-center gap-2">
                     <span class="w-2.5 h-2.5 rounded-[3px] bg-primary inline-block"></span>
-                    <h2 class="font-heading text-xs font-bold text-[#1C1814] dark:text-white tracking-wider uppercase">Latest Releases</h2>
+                    <h2 class="font-heading text-xs font-bold text-[#1C1814] dark:text-white tracking-wider uppercase">Catalog Releases</h2>
                 </div>
                 <div class="flex items-center gap-3">
                     <span class="text-[11px] text-[#7E776F] dark:text-[#8C847A] font-medium hidden sm:inline-block">
-                        Recently added to catalog
+                        Complete verified catalog
                     </span>
                     <a href="{{ route('new') }}" class="text-[11px] font-semibold text-[#7E776F] dark:text-[#8C847A] hover:text-primary transition-colors flex items-center gap-1">
-                        <span>View All New</span>
+                        <span>View All</span>
                         <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
                         </svg>

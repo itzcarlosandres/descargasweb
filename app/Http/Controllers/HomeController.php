@@ -40,6 +40,35 @@ class HomeController extends Controller
         });
 
         // Consultas directas e instantáneas (1-2 ms) sin serializar modelos en caché
+        // 1. Top 2 Hero Banners (Popular this week)
+        $heroBanners = Application::published()
+            ->with('category')
+            ->orderByDesc('downloads')
+            ->limit(2)
+            ->get();
+
+        if ($heroBanners->count() < 2) {
+            $heroBanners = Application::published()
+                ->with('category')
+                ->latest('updated_at')
+                ->limit(2)
+                ->get();
+        }
+
+        // 2. New & Updated (6 apps para la cuadrícula 3x2)
+        $newAndUpdated = Application::published()
+            ->with('category')
+            ->latest('updated_at')
+            ->limit(6)
+            ->get();
+
+        // 3. Popular this week ranking (6 apps para la lista 1..6)
+        $popularWeek = Application::published()
+            ->with('category')
+            ->orderByDesc('downloads')
+            ->limit(6)
+            ->get();
+
         $featured = Application::published()
             ->featured()
             ->with('category')
@@ -81,7 +110,7 @@ class HomeController extends Controller
                 ->get();
         }
 
-        return view('pages.home', compact('stats', 'featured', 'applications', 'recentlyUpdated', 'topCategories'));
+        return view('pages.home', compact('stats', 'heroBanners', 'newAndUpdated', 'popularWeek', 'featured', 'applications', 'recentlyUpdated', 'topCategories'));
     }
 
     public function categories()
