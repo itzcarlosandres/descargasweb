@@ -8,4 +8,4 @@ Disallow: /logout
 Disallow: /*?*search*
 
 # Search Engine Indexing
-Sitemap: https://hackmac.cc/sitemap.xml
+Sitemap: https://gigamac.site/sitemap.xml
