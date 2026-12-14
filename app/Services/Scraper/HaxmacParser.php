@@ -236,10 +236,13 @@ class HaxmacParser
 
         // Icon
         $iconUrl = null;
-        if ($crawler->filter('.sah-icon img')->count() > 0) {
-            $iconUrl = $crawler->filter('.sah-icon img')->attr('src');
-        } elseif ($crawler->filter('img.wp-post-image')->count() > 0) {
-            $iconUrl = $crawler->filter('img.wp-post-image')->first()->attr('src');
+        $iconNode = $crawler->filter('.sah-icon img, .app-icon-xl img, .app-icon img, img.wp-post-image');
+        if ($iconNode->count() > 0) {
+            $firstIcon = $iconNode->first();
+            $iconUrl = $firstIcon->attr('src');
+            if (! $iconUrl || str_starts_with($iconUrl, 'data:')) {
+                $iconUrl = $firstIcon->attr('data-src') ?? $firstIcon->attr('data-lazy-src');
+            }
         }
 
         // Category
@@ -343,7 +346,7 @@ class HaxmacParser
 
         // Fallback for screenshots if tabs were empty
         if (empty($screenshots)) {
-            $crawler->filter('.entry-content img')->each(function (Crawler $img) use (&$screenshots, $iconUrl) {
+            $crawler->filter('.shot img, .entry-content img')->each(function (Crawler $img) use (&$screenshots, $iconUrl) {
                 $src = $img->attr('src') ?? $img->attr('data-src');
                 if (! $src || $src === $iconUrl) {
                     return;
