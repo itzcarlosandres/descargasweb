@@ -127,7 +127,7 @@ $haxmacEvent = Schedule::call(function () {
 
 $applyFrequency($haxmacEvent, $frequency, 0);
 
-// 2. Automated TorrentMac Smart Sync (staggered at minute :15 — capped at max 10 items per run)
+// 2. Automated TorrentMac Smart Sync (staggered at minute :10 — compatible with 10-min cron, capped at max 10 items)
 $torrentmacEvent = Schedule::call(function () {
     if (filter_var(Setting::get('scraper_cron_enabled', false), FILTER_VALIDATE_BOOLEAN)
         && filter_var(Setting::get('torrentmac_cron_enabled', true), FILTER_VALIDATE_BOOLEAN)) {
@@ -139,7 +139,7 @@ $torrentmacEvent = Schedule::call(function () {
     }
 })->name('torrentmac-smart-sync')->withoutOverlapping(30);
 
-$applyFrequency($torrentmacEvent, $frequency, 15);
+$applyFrequency($torrentmacEvent, $frequency, 10);
 
 // 3. Automated Drip Publishing (staggered at minute :30 — balanced 50/50 release)
 $dripEvent = Schedule::call(function () {
