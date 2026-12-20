@@ -103,50 +103,53 @@ Artisan::command('scraper:fill-drafts {count=10 : Cantidad de programas a cargar
 $frequency = (string) Setting::get('scraper_cron_frequency', '2hours');
 $deepTime = (string) Setting::get('scraper_cron_time', '03:00');
 
-$applyFrequency = function ($event, string $freq) {
+$applyFrequency = function ($event, string $freq, int $minuteOffset = 0) {
+    $m = max(0, min(59, $minuteOffset));
+
     return match ($freq) {
-        'hourly' => $event->hourly(),
-        '4hours' => $event->cron('0 */4 * * *'),
-        'daily' => $event->daily(),
-        default => $event->everyTwoHours(),
+        'hourly' => $event->cron("{$m} * * * *"),
+        '4hours' => $event->cron("{$m} */4 * * *"),
+        'daily' => $event->cron("{$m} 0 * * *"),
+        default => $event->cron("{$m} */2 * * *"),
     };
 };
 
-// 1. Automated DDL Smart Sync (Checks latest releases & updates)
+// 1. Automated DDL Smart Sync (minute :00 — capped at max 10 items per run)
 $haxmacEvent = Schedule::call(function () {
     if (filter_var(Setting::get('scraper_cron_enabled', false), FILTER_VALIDATE_BOOLEAN)) {
         $importer = app(HaxmacImporter::class);
-        $limit = (int) Setting::get('scraper_cron_limit', 10);
-        $result = $importer->syncLatestUpdates(true, $limit);
+        $limit = max(1, min(10, (int) Setting::get('scraper_cron_limit', 10)));
+        $result = $importer->syncLatestUpdates(true, $limit, 2);
         Setting::set('scraper_last_sync', now()->format('Y-m-d H:i:s'), 'scraper');
         Log::info("DDL Smart Sync completed: {$result['new_imported']} new, {$result['updated']} updated (límite: {$limit}).");
     }
-})->name('haxmac-smart-sync')->withoutOverlapping(60);
+})->name('haxmac-smart-sync')->withoutOverlapping(30);
 
-$applyFrequency($haxmacEvent, $frequency);
+$applyFrequency($haxmacEvent, $frequency, 0);
 
-// 2. Automated TorrentMac Smart Sync (Checks latest torrent releases & updates)
+// 2. Automated TorrentMac Smart Sync (staggered at minute :15 — capped at max 10 items per run)
 $torrentmacEvent = Schedule::call(function () {
     if (filter_var(Setting::get('scraper_cron_enabled', false), FILTER_VALIDATE_BOOLEAN)
         && filter_var(Setting::get('torrentmac_cron_enabled', true), FILTER_VALIDATE_BOOLEAN)) {
         $importer = app(TorrentmacImporter::class);
-        $result = $importer->syncLatestUpdates(1, true);
+        $limit = max(1, min(10, (int) Setting::get('scraper_cron_limit', 10)));
+        $result = $importer->syncLatestUpdates(1, true, $limit, 2);
         Setting::set('torrentmac_last_sync', now()->format('Y-m-d H:i:s'), 'scraper');
-        Log::info("TorrentMac Smart Sync completed: {$result['new_imported']} new, {$result['updated']} updated.");
+        Log::info("TorrentMac Smart Sync completed: {$result['new_imported']} new, {$result['updated']} updated (límite: {$limit}).");
     }
-})->name('torrentmac-smart-sync')->withoutOverlapping(60);
+})->name('torrentmac-smart-sync')->withoutOverlapping(30);
 
-$applyFrequency($torrentmacEvent, $frequency);
+$applyFrequency($torrentmacEvent, $frequency, 15);
 
-// 3. Automated Drip Publishing (Publicación gradual equilibrada de la Cola Draft)
+// 3. Automated Drip Publishing (staggered at minute :30 — balanced 50/50 release)
 $dripEvent = Schedule::call(function () {
     if (filter_var(Setting::get('scraper_cron_enabled', false), FILTER_VALIDATE_BOOLEAN)) {
-        $limit = (int) Setting::get('scraper_cron_limit', 10);
+        $limit = max(1, min(10, (int) Setting::get('scraper_cron_limit', 10)));
         $currentDrafts = Application::where('published', false)->count();
 
-        // Si la cola de drafts tiene menos que el límite, rellenarla automáticamente desde el backlog
+        // Solo rellenar la cola si está por debajo del límite (máx 6 items por ciclo para no saturar CPU/RAM)
         if ($currentDrafts < $limit) {
-            $needed = max($limit, 10);
+            $needed = min(6, max(2, $limit));
             $half = (int) ceil($needed / 2);
             app(HaxmacImporter::class)->importBacklogBatch($half, true, true);
             app(TorrentmacImporter::class)->importBacklogBatch($half, true, true);
@@ -158,24 +161,37 @@ $dripEvent = Schedule::call(function () {
             Log::info("Drip Publishing (Goteo): Se publicaron {$dripResult['published_count']} apps ({$dripResult['torrent_count']} Torrent, {$dripResult['ddl_count']} DDL). Quedan {$remaining} en Cola Draft.");
         }
     }
-})->name('drip-publish-cron')->withoutOverlapping(60);
+})->name('drip-publish-cron')->withoutOverlapping(30);
 
-$applyFrequency($dripEvent, $frequency);
+$applyFrequency($dripEvent, $frequency, 30);
 
-// 3. Automated Deep Category Sync (Comprehensive crawl at configured time)
+// 4. Automated Deep Category Sync (rotates 2 categories per day instead of all 12+ at once)
 Schedule::call(function () {
     if (filter_var(Setting::get('scraper_cron_enabled', false), FILTER_VALIDATE_BOOLEAN)) {
         $importer = app(HaxmacImporter::class);
-        $categories = Category::where('is_active', true)->get();
-        $pages = (int) Setting::get('scraper_cron_pages', 2);
+        $categories = Category::where('is_active', true)->orderBy('id')->get();
+        if ($categories->isEmpty()) {
+            return;
+        }
 
-        foreach ($categories as $cat) {
+        $pages = max(1, min(2, (int) Setting::get('scraper_cron_pages', 1)));
+        $cursor = (int) Setting::get('scraper_deep_sync_cursor', 0);
+        $batch = $categories->slice($cursor, 2);
+
+        if ($batch->isEmpty()) {
+            $cursor = 0;
+            $batch = $categories->slice(0, 2);
+        }
+
+        foreach ($batch as $cat) {
             $importer->importCategory($cat->slug, $pages, true);
         }
 
+        $nextCursor = ($cursor + 2) >= $categories->count() ? 0 : ($cursor + 2);
+        Setting::set('scraper_deep_sync_cursor', (string) $nextCursor, 'scraper');
         Setting::set('scraper_last_sync', now()->format('Y-m-d H:i:s'), 'scraper');
     }
-})->dailyAt($deepTime)->name('haxmac-deep-sync')->withoutOverlapping(120);
+})->dailyAt($deepTime)->name('haxmac-deep-sync')->withoutOverlapping(60);
 
 // 4. Automated Daily Sitemap Generation
 Schedule::command('sitemap:generate')->dailyAt('04:00')->name('generate-sitemap');

@@ -151,19 +151,23 @@ class HaxmacImporter
      */
     public function syncLatestUpdates(bool $downloadImages = true, int $limit = 0, int $maxPages = 3): array
     {
+        $startedAt = microtime(true);
         $newImported = 0;
         $updated = 0;
         $totalChecked = 0;
         $processedItems = [];
 
         for ($p = 1; $p <= $maxPages; $p++) {
+            if ((microtime(true) - $startedAt) > 120) {
+                break;
+            }
             $latest = $this->getLatestHaxmacApps($p, false);
             if (empty($latest)) {
                 break;
             }
 
             foreach ($latest as $card) {
-                if ($limit > 0 && ($newImported + $updated) >= $limit) {
+                if (($limit > 0 && ($newImported + $updated) >= $limit) || (microtime(true) - $startedAt) > 120) {
                     break 2;
                 }
 
@@ -224,14 +228,15 @@ class HaxmacImporter
      */
     public function importBacklogBatch(int $limit = 10, bool $asDraft = true, bool $downloadImages = true): array
     {
+        $startedAt = microtime(true);
         $startPage = (int) Setting::get('scraper_haxmac_backlog_page', 4);
         $currentPage = max(1, $startPage);
         $imported = 0;
         $items = [];
-        $maxPagesToScan = 25;
+        $maxPagesToScan = 8;
         $pagesScanned = 0;
 
-        while ($imported < $limit && $pagesScanned < $maxPagesToScan) {
+        while ($imported < $limit && $pagesScanned < $maxPagesToScan && (microtime(true) - $startedAt) <= 120) {
             $pagesScanned++;
             $data = $this->getHaxmacAppsByCategory('all', $currentPage);
             $cards = $data['items'] ?? [];
@@ -588,25 +593,39 @@ class HaxmacImporter
      */
     public function importCategory(string $categorySlugOrUrl, int $maxPages = 1, bool $downloadImages = true): array
     {
+        $startedAt = microtime(true);
         $imported = 0;
         $updated = 0;
         $failed = 0;
         $items = [];
 
         for ($page = 1; $page <= $maxPages; $page++) {
+            if ((microtime(true) - $startedAt) > 120) {
+                break;
+            }
+
             $pageHtml = $this->client->getCategoryHtml($categorySlugOrUrl, $page);
             if (! $pageHtml) {
                 break;
             }
 
-            $appCards = $this->parser->parseAppCards($pageHtml);
+            $appCards = $this->annotateCards($this->parser->parseAppCards($pageHtml));
             if (empty($appCards)) {
                 break;
             }
 
             foreach ($appCards as $card) {
+                if ((microtime(true) - $startedAt) > 120) {
+                    break 2;
+                }
+
+                // Skip already imported and up-to-date apps to save CPU/bandwidth
+                if (! empty($card['is_imported']) && empty($card['has_update'])) {
+                    continue;
+                }
+
                 try {
-                    $wasExisting = Application::where('slug', $card['slug'])->exists();
+                    $wasExisting = ! empty($card['is_imported']);
                     $app = $this->importApp($card['url'], $downloadImages);
 
                     if ($app) {

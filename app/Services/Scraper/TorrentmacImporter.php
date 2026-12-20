@@ -679,6 +679,7 @@ class TorrentmacImporter
      */
     public function syncLatestUpdates(int $pages = 1, bool $downloadImages = true, int $limit = 0, int $maxPages = 3): array
     {
+        $startedAt = microtime(true);
         $totalChecked = 0;
         $newImported = 0;
         $updated = 0;
@@ -686,13 +687,16 @@ class TorrentmacImporter
         $effectiveMaxPages = max($pages, $maxPages);
 
         for ($p = 1; $p <= $effectiveMaxPages; $p++) {
+            if ((microtime(true) - $startedAt) > 120) {
+                break;
+            }
             $cards = $this->getTorrentmacApps($p, false, 'all');
             if (empty($cards)) {
                 break;
             }
 
             foreach ($cards as $card) {
-                if ($limit > 0 && ($newImported + $updated) >= $limit) {
+                if (($limit > 0 && ($newImported + $updated) >= $limit) || (microtime(true) - $startedAt) > 120) {
                     break 2;
                 }
 
@@ -763,14 +767,15 @@ class TorrentmacImporter
      */
     public function importBacklogBatch(int $limit = 10, bool $asDraft = true, bool $downloadImages = true): array
     {
+        $startedAt = microtime(true);
         $startPage = (int) Setting::get('scraper_torrentmac_backlog_page', 4);
         $currentPage = max(1, $startPage);
         $imported = 0;
         $items = [];
-        $maxPagesToScan = 25;
+        $maxPagesToScan = 8;
         $pagesScanned = 0;
 
-        while ($imported < $limit && $pagesScanned < $maxPagesToScan) {
+        while ($imported < $limit && $pagesScanned < $maxPagesToScan && (microtime(true) - $startedAt) <= 120) {
             $pagesScanned++;
             $cards = $this->getTorrentmacApps($currentPage, false, 'all');
 
