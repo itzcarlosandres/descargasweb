@@ -137,10 +137,12 @@
                 </div>
             </div>
 
-            <div class="catalog-bento-grid">
-                @foreach($applications as $app)
-                    <x-catalog-bento-card :app="$app" :show-updated="false" />
-                @endforeach
+            <div class="haxmac-box-container">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-3.5 sm:gap-y-4">
+                    @foreach($applications as $app)
+                        <x-haxmac-app-row :app="$app" />
+                    @endforeach
+                </div>
             </div>
 
             <!-- Numbered Pagination for Newly Added Releases -->
@@ -168,10 +170,12 @@
                 </div>
             </div>
 
-            <div class="catalog-bento-grid">
-                @foreach($recentlyUpdated as $app)
-                    <x-catalog-bento-card :app="$app" :show-updated="true" />
-                @endforeach
+            <div class="haxmac-box-container">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-3.5 sm:gap-y-4">
+                    @foreach($recentlyUpdated as $app)
+                        <x-haxmac-app-row :app="$app" />
+                    @endforeach
+                </div>
             </div>
         </div>
         @endif
