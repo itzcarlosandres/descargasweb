@@ -62,19 +62,19 @@
                         <span class="w-2.5 h-2.5 rounded-full bg-[#FF5F57]"></span>
                         <span class="w-2.5 h-2.5 rounded-full bg-[#FEBC2E]"></span>
                         <span class="w-2.5 h-2.5 rounded-full bg-[#28C840]"></span>
-                        <span class="ml-2">Latest macOS Drops</span>
+                        <span class="ml-2">Most Downloaded</span>
                     </div>
-                    <a href="{{ route('new') }}" class="text-[#0071E3] hover:underline">See all &rsaquo;</a>
+                    <a href="{{ route('popular') }}" class="text-[#0071E3] hover:underline">See all &rsaquo;</a>
                 </div>
                 <div>
-                    @foreach($applications->take(4) as $dropApp)
+                    @foreach(($mostDownloaded ?? $popularWeek)->take(4) as $dropApp)
                         <a href="{{ route('app', $dropApp->slug) }}" class="hero-split-row">
                             <img src="{{ $dropApp->icon_url }}" alt="{{ $dropApp->name }}" class="w-8 h-8 rounded-lg object-cover shrink-0 bg-black/5 dark:bg-white/10" loading="lazy">
                             <div class="min-w-0 flex-1">
                                 <div class="text-[13px] font-bold text-[#1D1D1F] dark:text-white truncate">{{ $dropApp->name }}</div>
                                 <div class="text-[11px] text-[#6E6E73] dark:text-[#8A8F98] truncate">{{ $dropApp->category?->name ?? 'Utilities' }}@if($dropApp->version) · v{{ $dropApp->version }}@endif</div>
                             </div>
-                            <span class="text-[10.5px] font-semibold text-[#0071E3] shrink-0">View</span>
+                            <span class="text-[10.5px] font-mono font-semibold text-[#0071E3] shrink-0">↓ {{ $dropApp->formatted_downloads }}</span>
                         </a>
                     @endforeach
                 </div>

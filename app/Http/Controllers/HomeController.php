@@ -69,6 +69,15 @@ class HomeController extends Controller
             return Application::getPopularThisWeek(6, $bannerIds);
         });
 
+        // 3b. Top 4 Most Downloaded apps for Hero showcase window
+        $mostDownloaded = Cache::remember('home_most_downloaded', 1800, function () {
+            return Application::published()
+                ->with('category')
+                ->orderByDesc('downloads')
+                ->limit(4)
+                ->get();
+        });
+
         $featured = Application::published()
             ->featured()
             ->with('category')
@@ -110,7 +119,7 @@ class HomeController extends Controller
                 ->get();
         }
 
-        return view('pages.home', compact('stats', 'heroBanners', 'newAndUpdated', 'popularWeek', 'featured', 'applications', 'recentlyUpdated', 'topCategories'));
+        return view('pages.home', compact('stats', 'heroBanners', 'newAndUpdated', 'popularWeek', 'mostDownloaded', 'featured', 'applications', 'recentlyUpdated', 'topCategories'));
     }
 
     public function categories()
