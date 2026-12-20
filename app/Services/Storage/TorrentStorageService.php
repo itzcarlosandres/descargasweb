@@ -172,6 +172,8 @@ class TorrentStorageService
 
         $brandedFilename = $this->generateBrandedFilename($appName, $verString, $remoteUrl);
         $expectedRelativePath = "torrents/{$application->slug}/{$brandedFilename}";
+        $preferredDisk = Setting::get('torrentmac_storage_disk', 'local');
+        $useR2 = ($preferredDisk === 'r2' || $this->r2Service->isConfigured());
 
         // If file already exists and not forced, check its storage location
         if (! $force && ! empty($existingPath)) {

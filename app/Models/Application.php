@@ -76,7 +76,9 @@ class Application extends Model
             cache()->forget('home_top_categories');
             cache()->forget('home_hero_banners');
             cache()->forget('home_popular_week');
+            cache()->forget('home_most_downloaded');
             cache()->forget('home_new_updated');
+            cache()->forget('navbar_recent_updates');
         };
 
         static::saved($clearHomeCaches);

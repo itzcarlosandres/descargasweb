@@ -376,7 +376,8 @@ class PortalTest extends TestCase
 
         $response = $this->get(route('home'));
         $response->assertStatus(200);
-        $response->assertSee('Programa actualizado');
+        $response->assertSee('Recently Updated');
+        $response->assertSee($app->name);
     }
 
     public function test_home_page_displays_latest_releases_and_recently_updated(): void
@@ -461,7 +462,7 @@ class PortalTest extends TestCase
 
         $response->assertStatus(200);
         $response->assertSee('Fresh Catalog App');
-        $response->assertSee('Added '.now()->format('M j, Y'));
+        $response->assertSee('Most Downloaded');
         $response->assertDontSee('title="Programa actualizado"', false);
     }
 }

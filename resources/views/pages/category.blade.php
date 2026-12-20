@@ -39,15 +39,19 @@
             <p class="text-text-secondary text-sm mt-1">{{ $category->description }}</p>
         </div>
 
-        <div class="grid md:grid-cols-2 gap-4">
-            @forelse($applications as $app)
-                <x-app-card :app="$app" />
-            @empty
-                <div class="col-span-2 card p-12 text-center">
-                    <p class="text-text-muted">No applications found in this category.</p>
+        @if($applications->isNotEmpty())
+            <div class="haxmac-box-container">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-3.5 sm:gap-y-4">
+                    @foreach($applications as $app)
+                        <x-haxmac-app-row :app="$app" />
+                    @endforeach
                 </div>
-            @endforelse
-        </div>
+            </div>
+        @else
+            <div class="haxmac-box-container p-12 text-center">
+                <p class="text-text-muted">No applications found in this category.</p>
+            </div>
+        @endif
 
         <x-pagination :paginator="$applications" />
     </div>

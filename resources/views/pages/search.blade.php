@@ -70,22 +70,26 @@
             </div>
         </div>
 
-        <div class="grid md:grid-cols-2 gap-4">
-            @forelse($results as $app)
-                <x-app-card :app="$app" />
-            @empty
-                <div class="col-span-2 card p-12 text-center">
-                    <div class="w-12 h-12 rounded-full bg-surface text-text-muted flex items-center justify-center mx-auto mb-3">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
-                        </svg>
-                    </div>
-                    <p class="text-text font-medium">No results found for "{{ request('q') }}"</p>
-                    <p class="text-text-muted text-xs mt-1">Try different keywords or browse our popular categories.</p>
-                    <a href="{{ route('categories') }}" class="btn-secondary text-xs inline-block mt-4">Browse all categories</a>
+        @if($results->isNotEmpty())
+            <div class="haxmac-box-container">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-3.5 sm:gap-y-4">
+                    @foreach($results as $app)
+                        <x-haxmac-app-row :app="$app" />
+                    @endforeach
                 </div>
-            @endforelse
-        </div>
+            </div>
+        @else
+            <div class="haxmac-box-container p-12 text-center">
+                <div class="w-12 h-12 rounded-full bg-surface text-text-muted flex items-center justify-center mx-auto mb-3">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                    </svg>
+                </div>
+                <p class="text-text font-medium">No results found for "{{ request('q') }}"</p>
+                <p class="text-text-muted text-xs mt-1">Try different keywords or browse our popular categories.</p>
+                <a href="{{ route('categories') }}" class="btn-secondary text-xs inline-block mt-4">Browse all categories</a>
+            </div>
+        @endif
 
         <x-pagination :paginator="$results" />
     </div>

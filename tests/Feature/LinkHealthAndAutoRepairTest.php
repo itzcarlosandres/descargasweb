@@ -114,9 +114,9 @@ class LinkHealthAndAutoRepairTest extends TestCase
         ]);
 
         Http::fake([
-            'https://torrentmac.net/?s=*' => Http::response('<html><body><article class="post"><h2 class="entry-title"><a href="https://torrentmac.net/cleanmymac-x-4-15-2/">CleanMyMac X 4.15.2</a></h2></article></body></html>', 200),
-            'https://torrentmac.net/cleanmymac-x-4-15-2/' => Http::response('<html><body><h1 class="entry-title">CleanMyMac X 4.15.2</h1><a href="magnet:?xt=urn:btih:d6b055375c3db1184a4413e1176b5d9202167d4a&dn=CleanMyMac">Magnet</a></body></html>', 200),
-            'https://haxmac.to/?s=*' => Http::response('<html><body></body></html>', 200),
+            'https://www.torrentmac.net/?s=*' => Http::response('<html><body><article class="post"><h2 class="entry-title"><a href="https://www.torrentmac.net/cleanmymac-x-4-15-2/">CleanMyMac X 4.15.2</a></h2></article></body></html>', 200),
+            'https://www.torrentmac.net/cleanmymac-x-4-15-2/' => Http::response('<html><body><h1 class="entry-title">CleanMyMac X 4.15.2</h1><a href="magnet:?xt=urn:btih:d6b055375c3db1184a4413e1176b5d9202167d4a&dn=CleanMyMac">Magnet</a></body></html>', 200),
+            'https://haxmac.cc/?s=*' => Http::response('<html><body></body></html>', 200),
         ]);
 
         $response = $this->actingAs($user)->postJson(route('admin.reports.search-replacement', $report->id));
@@ -217,9 +217,9 @@ class LinkHealthAndAutoRepairTest extends TestCase
         ]);
 
         Http::fake([
-            'https://torrentmac.net/?s=*' => Http::response('<html><body><article class="post"><h2 class="entry-title"><a href="https://torrentmac.net/cleanmymac-x-4-15-2/">CleanMyMac X 4.15.2</a></h2></article></body></html>', 200),
-            'https://torrentmac.net/cleanmymac-x-4-15-2/' => Http::response('<html><body><h1 class="entry-title">CleanMyMac X 4.15.2</h1><a href="magnet:?xt=urn:btih:d6b055375c3db1184a4413e1176b5d9202167d4a&dn=CleanMyMac">Magnet</a></body></html>', 200),
-            'https://haxmac.to/?s=*' => Http::response('<html><body></body></html>', 200),
+            'https://www.torrentmac.net/?s=*' => Http::response('<html><body><article class="post"><h2 class="entry-title"><a href="https://www.torrentmac.net/cleanmymac-x-4-15-2/">CleanMyMac X 4.15.2</a></h2></article></body></html>', 200),
+            'https://www.torrentmac.net/cleanmymac-x-4-15-2/' => Http::response('<html><body><h1 class="entry-title">CleanMyMac X 4.15.2</h1><a href="magnet:?xt=urn:btih:d6b055375c3db1184a4413e1176b5d9202167d4a&dn=CleanMyMac">Magnet</a></body></html>', 200),
+            'https://haxmac.cc/?s=*' => Http::response('<html><body></body></html>', 200),
         ]);
 
         Cache::flush();
