@@ -3,13 +3,14 @@
         x-data="{
             mobileOpen: false,
             searchOpen: false,
+            updatesOpen: false,
             scrolledDown: false,
             lastScrollY: 0,
             handleScroll() {
                 const currentScrollY = window.pageYOffset || document.documentElement.scrollTop;
 
-                // Si el menú móvil o buscador están abiertos, no ocultar
-                if (this.mobileOpen || this.searchOpen) {
+                // Si el menú móvil, buscador o campanita están abiertos, no ocultar
+                if (this.mobileOpen || this.searchOpen || this.updatesOpen) {
                     this.scrolledDown = false;
                     return;
                 }
@@ -311,6 +312,122 @@
                     <path d="m21 21-4.3-4.3"></path>
                 </svg>
             </button>
+
+            <!-- Recent Updates Bell Dropdown -->
+            @php
+                $navRecentUpdates = \Illuminate\Support\Facades\Cache::remember('navbar_recent_updates', 300, function () {
+                    return \App\Models\Application::published()
+                        ->with('category:id,name,slug')
+                        ->select(['id', 'category_id', 'name', 'slug', 'version', 'icon', 'updated_at'])
+                        ->latest('updated_at')
+                        ->take(6)
+                        ->get();
+                });
+                $latestUpdateTs = $navRecentUpdates->first()?->updated_at?->timestamp ?? 0;
+                $recentTimestamps = $navRecentUpdates->map(fn ($app) => $app->updated_at?->timestamp ?? 0)->values()->all();
+            @endphp
+            <div class="relative"
+                 x-data="{
+                     unreadCount: 0,
+                     latestTs: {{ $latestUpdateTs }},
+                     timestamps: {{ json_encode($recentTimestamps) }},
+                     init() {
+                         const seen = parseInt(localStorage.getItem('hackmac_updates_seen_at') || '0', 10);
+                         this.unreadCount = this.timestamps.filter(ts => ts > seen).length;
+                     },
+                     toggleUpdates() {
+                         updatesOpen = !updatesOpen;
+                         if (updatesOpen) {
+                             searchOpen = false;
+                             mobileOpen = false;
+                             this.unreadCount = 0;
+                             if (this.latestTs > 0) {
+                                 localStorage.setItem('hackmac_updates_seen_at', String(this.latestTs));
+                             }
+                         }
+                     }
+                 }"
+                 @click.outside="updatesOpen = false"
+                 @keydown.escape.window="updatesOpen = false">
+                <button type="button"
+                        class="icon-pill-btn relative"
+                        @click="toggleUpdates()"
+                        aria-label="Recent Updates"
+                        :aria-expanded="updatesOpen"
+                        title="Recent updates">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-[17px] h-[17px]" aria-hidden="true">
+                        <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/>
+                        <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>
+                    </svg>
+                    <span x-show="unreadCount > 0" x-cloak
+                          x-text="unreadCount > 9 ? '9+' : unreadCount"
+                          class="absolute -top-1 -right-1 min-w-[17px] h-[17px] px-1 rounded-full bg-sky-500 text-white text-[10px] font-bold leading-none flex items-center justify-center ring-2 ring-white dark:ring-[#14151a] shadow-sm">
+                    </span>
+                </button>
+
+                <!-- Updates Dropdown Panel -->
+                <div x-show="updatesOpen" x-cloak
+                     x-transition:enter="transition ease-out duration-150"
+                     x-transition:enter-start="opacity-0 translate-y-1.5 scale-95"
+                     x-transition:enter-end="opacity-100 translate-y-0 scale-100"
+                     x-transition:leave="transition ease-in duration-100"
+                     x-transition:leave-start="opacity-100 translate-y-0 scale-100"
+                     x-transition:leave-end="opacity-0 translate-y-1.5 scale-95"
+                     class="absolute right-0 top-[calc(100%+10px)] w-[310px] sm:w-[350px] bg-white/95 dark:bg-[#14151a]/95 backdrop-blur-2xl border border-black/10 dark:border-white/10 rounded-2xl shadow-2xl overflow-hidden z-50">
+
+                    <div class="flex items-center justify-between px-4 py-3 border-b border-black/[0.07] dark:border-white/[0.08]">
+                        <div class="flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-sky-500"></span>
+                            <span class="text-[13px] font-bold text-[#1D1D1F] dark:text-white tracking-tight">Recent Updates</span>
+                        </div>
+                        <span class="text-[11px] font-medium text-[#6E6E73] dark:text-[#8A8F98]">Latest releases</span>
+                    </div>
+
+                    <div class="max-h-[340px] overflow-y-auto divide-y divide-black/[0.05] dark:divide-white/[0.06]">
+                        @forelse($navRecentUpdates as $recentApp)
+                            <a href="{{ route('app', $recentApp->slug) }}"
+                               @click="updatesOpen = false"
+                               class="flex items-center gap-3 px-4 py-2.5 hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors group">
+                                <div class="w-9 h-9 rounded-[10px] bg-[#F5F5F7] dark:bg-[#1c1e26] border border-black/10 dark:border-white/10 p-0.5 shrink-0 overflow-hidden flex items-center justify-center">
+                                    <img src="{{ $recentApp->icon_url }}" alt="{{ $recentApp->name }}" class="w-full h-full object-cover rounded-[8px]" loading="lazy"
+                                         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                    <div class="w-full h-full bg-black/5 dark:bg-white/10 rounded-[8px] items-center justify-center text-[#1D1D1F] dark:text-white font-bold text-xs" style="display: none;">
+                                        {{ strtoupper(substr($recentApp->name, 0, 1)) }}
+                                    </div>
+                                </div>
+                                <div class="min-w-0 flex-1">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <p class="text-[13px] font-semibold text-[#1D1D1F] dark:text-white group-hover:text-[#0071E3] dark:group-hover:text-sky-400 transition-colors truncate">
+                                            {{ $recentApp->name }}
+                                        </p>
+                                        @if($recentApp->version)
+                                            <span class="text-[10px] font-mono font-semibold text-[#0071E3] dark:text-sky-400 bg-[#0071E3]/10 dark:bg-sky-400/10 px-1.5 py-0.5 rounded shrink-0">
+                                                v{{ $recentApp->version }}
+                                            </span>
+                                        @endif
+                                    </div>
+                                    <p class="text-[11px] text-[#6E6E73] dark:text-[#8A8F98] truncate mt-0.5">
+                                        {{ $recentApp->category?->name ?? 'macOS App' }} · {{ $recentApp->updated_at->diffForHumans() }}
+                                    </p>
+                                </div>
+                            </a>
+                        @empty
+                            <div class="px-4 py-6 text-center text-xs text-[#6E6E73] dark:text-[#8A8F98]">
+                                No recent updates yet.
+                            </div>
+                        @endforelse
+                    </div>
+
+                    <a href="{{ route('new') }}"
+                       @click="updatesOpen = false"
+                       class="flex items-center justify-center gap-1.5 px-4 py-2.5 text-[12px] font-semibold text-[#0071E3] dark:text-sky-400 bg-black/[0.02] dark:bg-white/[0.03] hover:bg-black/[0.05] dark:hover:bg-white/[0.07] border-t border-black/[0.07] dark:border-white/[0.08] transition-colors">
+                        <span>View all recent updates</span>
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
 
             <!-- Theme Toggle Button -->
             <button type="button"
