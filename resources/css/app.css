@@ -2936,6 +2936,106 @@ html:not(.dark) .header-bar .icon-pill-btn:hover {
     color: var(--color-text-muted, #86868b);
 }
 
+/* Split Editorial Hero (50/50) with Live Drops macOS Window */
+.hero-split {
+    display: grid;
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    gap: 24px;
+    align-items: center;
+    padding: 28px 0 22px;
+}
+@media (min-width: 1024px) {
+    .hero-split {
+        grid-template-columns: 1fr 1fr;
+        gap: 36px;
+    }
+}
+.hero-split-title {
+    font-family: var(--font-heading);
+    font-size: clamp(1.9rem, 3.8vw, 2.85rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    color: var(--color-text, #1d1d1f);
+    margin-bottom: 12px;
+}
+.hero-split-sub {
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: var(--color-text-secondary, #515154);
+    max-width: 520px;
+    margin-bottom: 20px;
+}
+.hero-split-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    max-width: 520px;
+    padding: 5px 5px 5px 14px;
+    border-radius: 9999px;
+    background: var(--color-card, #ffffff);
+    border: 1px solid var(--color-border, #e5e7eb);
+    margin-bottom: 16px;
+    transition: border-color 0.15s ease;
+}
+.hero-split-search:focus-within {
+    border-color: #0071e3;
+}
+.hero-split-search input {
+    flex: 1;
+    min-width: 0;
+    background: transparent;
+    border: none;
+    outline: none;
+    font-size: 14px;
+    color: var(--color-text, #1d1d1f);
+}
+.hero-split-search button {
+    padding: 8px 18px;
+    border-radius: 9999px;
+    background: #0071e3;
+    color: #ffffff;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+.hero-split-search button:hover {
+    background: #0077ed;
+}
+.hero-split-window {
+    border-radius: 18px;
+    background: var(--color-card, #ffffff);
+    border: 1px solid var(--color-border, #e5e7eb);
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.16);
+    overflow: hidden;
+}
+.hero-split-winbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--color-border-soft, rgba(128, 128, 128, 0.12));
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--color-text-muted, #86868b);
+}
+.hero-split-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--color-border-soft, rgba(128, 128, 128, 0.1));
+    text-decoration: none;
+    transition: background-color 0.15s ease;
+}
+.hero-split-row:last-child {
+    border-bottom: none;
+}
+.hero-split-row:hover {
+    background: var(--color-card-hover, #f8fafc);
+}
+
 
 
 

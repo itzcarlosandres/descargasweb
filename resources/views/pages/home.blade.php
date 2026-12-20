@@ -32,30 +32,51 @@
     @endsection
 
     <div class="container-app pt-3 sm:pt-4 pb-12">
-        <section class="home-hero" role="region" aria-label="Discover the best free Mac apps &amp; games">
-            <div class="hero-main">
-                <h1 class="text-3xl sm:text-4xl lg:text-[44px] font-extrabold tracking-tight text-[#1D1D1F] dark:text-white mb-3 leading-tight" style="font-family: 'Bricolage Grotesque', -apple-system, sans-serif !important;">
+        <section class="hero-split" role="region" aria-label="Discover the best free Mac apps &amp; games">
+            <div>
+                <h1 class="hero-split-title">
                     {{ setting('site_tagline', 'Discover the best free Mac apps & games') }}
                 </h1>
-                <p class="text-sm sm:text-base text-[#515154] dark:text-[#A1A1A6] mb-6 max-w-xl mx-auto leading-relaxed">
+                <p class="hero-split-sub">
                     {{ setting('site_description', 'Curated, fast and safe downloads for macOS — updated daily.') }}
                 </p>
-                <form class="hero-search" role="search" method="get" action="{{ route('search') }}">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <form class="hero-split-search" role="search" method="get" action="{{ route('search') }}">
+                    <svg class="w-4 h-4 text-[#86868B] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <circle cx="11" cy="11" r="7"></circle>
                         <path d="m21 21-4.3-4.3"></path>
                     </svg>
                     <input type="search" name="s" aria-label="Search apps and games" placeholder="Search apps &amp; games…" value="{{ request('s', request('q', '')) }}">
                     <button type="submit">Search</button>
                 </form>
-                <div class="hero-chips">
-                    <span class="hero-chips-label">Popular</span>
-                    <a href="{{ route('category', 'media-design') }}">Media &amp; Design</a>
-                    <a href="{{ route('category', 'system-utilities') }}">System Utilities</a>
-                    <a href="{{ route('category', 'games') }}">Games</a>
-                    <a href="{{ route('category', 'productivity-business') }}">Productivity &amp; Business</a>
-                    <a href="{{ route('popular') }}">Editor's Choice</a>
-                    <a href="{{ route('category', 'mobile-tools') }}">Mobile Tools</a>
+                <div class="flex flex-wrap items-center gap-2 text-[11.5px]">
+                    <span class="text-[#6E6E73] dark:text-[#8A8F98] font-medium mr-1">Popular:</span>
+                    <a href="{{ route('category', 'media-design') }}" class="px-2.5 py-1 rounded-full bg-black/5 dark:bg-white/[0.06] text-[#1D1D1F] dark:text-white/90 hover:text-[#0071E3] transition-colors">Media &amp; Design</a>
+                    <a href="{{ route('category', 'system-utilities') }}" class="px-2.5 py-1 rounded-full bg-black/5 dark:bg-white/[0.06] text-[#1D1D1F] dark:text-white/90 hover:text-[#0071E3] transition-colors">System Utilities</a>
+                    <a href="{{ route('category', 'games') }}" class="px-2.5 py-1 rounded-full bg-black/5 dark:bg-white/[0.06] text-[#1D1D1F] dark:text-white/90 hover:text-[#0071E3] transition-colors">Games</a>
+                    <a href="{{ route('popular') }}" class="px-2.5 py-1 rounded-full bg-black/5 dark:bg-white/[0.06] text-[#1D1D1F] dark:text-white/90 hover:text-[#0071E3] transition-colors">Editor's Choice</a>
+                </div>
+            </div>
+            <div class="hero-split-window">
+                <div class="hero-split-winbar">
+                    <div class="flex items-center gap-1.5">
+                        <span class="w-2.5 h-2.5 rounded-full bg-[#FF5F57]"></span>
+                        <span class="w-2.5 h-2.5 rounded-full bg-[#FEBC2E]"></span>
+                        <span class="w-2.5 h-2.5 rounded-full bg-[#28C840]"></span>
+                        <span class="ml-2">Latest macOS Drops</span>
+                    </div>
+                    <a href="{{ route('new') }}" class="text-[#0071E3] hover:underline">See all &rsaquo;</a>
+                </div>
+                <div>
+                    @foreach($applications->take(4) as $dropApp)
+                        <a href="{{ route('app', $dropApp->slug) }}" class="hero-split-row">
+                            <img src="{{ $dropApp->icon_url }}" alt="{{ $dropApp->name }}" class="w-8 h-8 rounded-lg object-cover shrink-0 bg-black/5 dark:bg-white/10" loading="lazy">
+                            <div class="min-w-0 flex-1">
+                                <div class="text-[13px] font-bold text-[#1D1D1F] dark:text-white truncate">{{ $dropApp->name }}</div>
+                                <div class="text-[11px] text-[#6E6E73] dark:text-[#8A8F98] truncate">{{ $dropApp->category?->name ?? 'Utilities' }}@if($dropApp->version) · v{{ $dropApp->version }}@endif</div>
+                            </div>
+                            <span class="text-[10.5px] font-semibold text-[#0071E3] shrink-0">View</span>
+                        </a>
+                    @endforeach
                 </div>
             </div>
         </section>
