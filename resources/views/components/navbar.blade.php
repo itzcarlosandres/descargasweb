@@ -454,17 +454,6 @@
                 </a>
             @endauth
 
-            <!-- Mobile Menu Toggle Button -->
-            <button type="button"
-                    class="icon-pill-btn lg:hidden"
-                    @click="mobileOpen = !mobileOpen"
-                    aria-label="Menu"
-                    aria-expanded="false"
-                    :aria-expanded="mobileOpen">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-5 h-5" aria-hidden="true">
-                    <path d="M3 6h18M3 12h18M3 18h18"></path>
-                </svg>
-            </button>
         </div>
     </div>
 
