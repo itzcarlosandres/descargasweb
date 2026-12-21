@@ -504,7 +504,7 @@
                 </a>
             </div>
             <div class="haxmac-box-container">
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     @foreach($moreApps->take(6) as $altApp)
                         <div class="haxmac-item-row group">
                             <a href="{{ route('app', $altApp->slug) }}" class="flex items-center gap-3.5 min-w-0 flex-1">
@@ -516,11 +516,11 @@
                                     </div>
                                 </div>
                                 <div class="min-w-0 flex-1">
-                                    <h4 class="text-[14px] font-bold text-[#1D1D1F] dark:text-white group-hover:text-[#0071E3] dark:group-hover:text-sky-400 transition-colors truncate">
+                                    <h4 class="font-heading text-[14px] font-bold text-[#1D1D1F] dark:text-white group-hover:text-[#0071E3] dark:group-hover:text-sky-400 transition-colors truncate">
                                         {{ $altApp->name }}
                                     </h4>
-                                    <p class="text-[12px] text-[#6E6E73] dark:text-[#8A8F98] truncate mt-0.5 font-medium">
-                                        {{ $altApp->category?->name ?? 'Apps' }} · v{{ $altApp->version }}
+                                    <p class="text-[11.5px] text-[#6E6E73] dark:text-[#8A8F98] truncate mt-0.5">
+                                        v{{ $altApp->version ?? '1.0' }} · {{ $altApp->formatted_size }} · ★ {{ number_format($altApp->rating ?? 4.5, 1) }}
                                     </p>
                                 </div>
                             </a>
