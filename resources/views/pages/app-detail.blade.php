@@ -379,30 +379,28 @@
 
             <!-- Sidebar (Right, ~30%) -->
             <div class="space-y-6">
-                <!-- Recent Posts Widget Card (HaxMac exact layout) -->
-                <div class="haxmac-box-container !p-5">
-                    <div class="flex items-center justify-between pb-3 border-b border-black/[0.08] dark:border-white/[0.08] mb-1 px-1">
-                        <h3 class="text-[15px] font-bold text-[#1D1D1F] dark:text-white tracking-tight">Recent posts</h3>
-                        <a href="{{ route('new') }}" class="text-xs font-semibold text-[#0071E3] dark:text-sky-400 hover:text-[#0077ED] dark:hover:text-sky-300">See all &rsaquo;</a>
+                <!-- Recent Posts Widget Card (Compact Tech List) -->
+                <div class="haxmac-box-container !p-4">
+                    <div class="flex items-center justify-between pb-2.5 border-b border-black/[0.08] dark:border-white/[0.08] mb-1.5 px-1">
+                        <h3 class="font-heading text-[15px] font-bold text-[#1D1D1F] dark:text-white tracking-tight">Recent posts</h3>
+                        <a href="{{ route('new') }}" class="text-xs font-semibold text-[#0071E3] dark:text-sky-400 hover:underline">See all &rsaquo;</a>
                     </div>
-                    <div>
+                    <div class="space-y-1">
                         @foreach($recentPosts->take(6) as $recentApp)
-                            <a href="{{ route('app', $recentApp->slug) }}" class="haxmac-recent-row group">
-                                <div class="haxmac-recent-icon w-[42px] h-[42px] rounded-[11px] bg-[#F5F5F7] dark:bg-[#14151a] border border-black/10 dark:border-white/10 p-0.5 shrink-0 overflow-hidden shadow-sm flex items-center justify-center transition-transform">
-                                    <img src="{{ $recentApp->icon_url }}" alt="{{ $recentApp->name }}" class="w-full h-full object-cover rounded-[9px]" loading="lazy"
-                                         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                                    <div class="w-full h-full bg-black/5 dark:bg-white/10 rounded-[9px] items-center justify-center text-[#1D1D1F] dark:text-white/90 font-bold text-xs" style="display: none;">
-                                        {{ strtoupper(substr($recentApp->name, 0, 1)) }}
-                                    </div>
-                                </div>
+                            <a href="{{ route('app', $recentApp->slug) }}" class="flex items-center gap-2.5 py-2 px-2 rounded-lg hover:bg-black/[0.04] dark:hover:bg-white/[0.05] transition-colors group">
+                                <img src="{{ $recentApp->icon_url }}" alt="{{ $recentApp->name }}" class="w-8 h-8 rounded-lg object-cover shrink-0 bg-black/5 dark:bg-white/10" loading="lazy">
                                 <div class="min-w-0 flex-1">
-                                    <h4 class="haxmac-recent-title text-[13.5px] font-bold text-[#1D1D1F] dark:text-white transition-colors truncate">
-                                        {{ $recentApp->name }}
-                                    </h4>
-                                    <p class="text-[11.5px] text-[#6E6E73] dark:text-[#8A8F98] truncate mt-0.5 font-medium">
-                                        @if($recentApp->version) v{{ $recentApp->version }} · @endif Updated {{ $recentApp->updated_at->format('M j, Y') }}
-                                    </p>
+                                    <div class="flex items-center gap-1.5 min-w-0">
+                                        <span class="text-[13px] font-semibold text-[#1D1D1F] dark:text-white group-hover:text-[#0071E3] truncate">{{ $recentApp->name }}</span>
+                                        @if($recentApp->version)
+                                            <span class="text-[10px] font-mono text-[#6E6E73] dark:text-[#8A8F98] shrink-0">v{{ $recentApp->version }}</span>
+                                        @endif
+                                    </div>
+                                    <div class="text-[10.5px] text-[#6E6E73] dark:text-[#8A8F98] truncate">{{ $recentApp->updated_at->diffForHumans() }}</div>
                                 </div>
+                                <svg class="w-3.5 h-3.5 text-[#8A8F98] group-hover:text-[#0071E3] group-hover:translate-x-0.5 transition-all shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="m9 5 7 7-7 7"/>
+                                </svg>
                             </a>
                         @endforeach
                     </div>
