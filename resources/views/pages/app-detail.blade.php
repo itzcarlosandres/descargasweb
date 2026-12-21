@@ -201,44 +201,88 @@
             </div>
         </div>
 
-        <!-- 3. 5-Column Key Metric Specs Bar (Single unified container) -->
-        <div class="haxmac-box-container mb-10 !p-4 sm:!p-5">
-            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 divide-y sm:divide-y-0 sm:divide-x divide-black/[0.08] dark:divide-white/[0.08] text-center">
-                <!-- 1. Version -->
-                <div class="pt-2 sm:pt-0 sm:px-3">
-                    <span class="text-[10px] font-black uppercase tracking-widest text-[#6E6E73] dark:text-[#8A8F98] block mb-1">VERSION</span>
-                    <span class="text-sm sm:text-[15px] font-black text-[#1D1D1F] dark:text-white block">{{ $application->version ?? '1.0' }}</span>
-                    <span class="text-[11px] text-[#8E8E93] dark:text-[#6B7280] block mt-0.5">{{ $application->released_at ? $application->released_at->format('M j, Y') : $application->updated_at->format('M j, Y') }}</span>
+        <!-- 3. Redesigned Technical Specs Bar (5-Column macOS Spec Cards) -->
+        @php
+            $rawPlatform = $application->platform ?? 'macOS 12.0 or later';
+            preg_match('/(macOS|OS\s*X)\s*([\d.]+)/i', $rawPlatform, $osMatch);
+            $requiresShort = ! empty($osMatch[0]) ? $osMatch[0] . '+' : 'macOS 12.0+';
+            $archLabel = str_contains(strtolower($rawPlatform), 'apple silicon') || str_contains(strtolower($rawPlatform), 'universal')
+                ? 'Universal'
+                : (str_contains(strtolower($rawPlatform), 'intel') ? 'Intel x64' : 'Universal');
+            $archSub = str_contains(strtolower($rawPlatform), 'intel') && ! str_contains(strtolower($rawPlatform), 'apple silicon')
+                ? 'Intel Mac'
+                : 'Apple Silicon & Intel';
+            $sizePackageLabel = $application->has_torrent ? 'Torrent / Magnet' : 'Verified DMG / PKG';
+        @endphp
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 mb-10">
+            <!-- 1. Version -->
+            <div class="haxmac-box-container !p-3.5 sm:!p-4 flex items-start gap-3">
+                <div class="w-8 h-8 rounded-[9px] bg-[#0071E3]/12 dark:bg-sky-500/15 text-[#0071E3] dark:text-sky-400 flex items-center justify-center shrink-0 mt-0.5">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9.568 3H5.25A2.25 2.25 0 0 0 3 5.25v4.318c0 .597.237 1.17.659 1.591l9.581 9.581c.699.699 1.78.872 2.607.33a18.095 18.095 0 0 0 5.223-5.223c.542-.827.369-1.908-.33-2.607L11.16 3.66A2.25 2.25 0 0 0 9.568 3Z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 6h.008v.008H6V6Z"/>
+                    </svg>
                 </div>
-
-                <!-- 2. Size -->
-                <div class="pt-2 sm:pt-0 sm:px-3">
-                    <span class="text-[10px] font-black uppercase tracking-widest text-[#6E6E73] dark:text-[#8A8F98] block mb-1">SIZE</span>
-                    <span class="text-sm sm:text-[15px] font-black text-[#1D1D1F] dark:text-white block">{{ $application->formatted_size }}</span>
-                    <span class="text-[11px] text-[#8E8E93] dark:text-[#6B7280] block mt-0.5">MB</span>
+                <div class="min-w-0">
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-[#6E6E73] dark:text-[#8A8F98] block">Version</span>
+                    <span class="font-heading text-[15px] font-bold text-[#1D1D1F] dark:text-white block truncate mt-0.5">v{{ $application->version ?? '1.0' }}</span>
+                    <span class="text-[11px] text-[#6E6E73] dark:text-[#8A8F98] block truncate">{{ $application->released_at ? $application->released_at->format('M j, Y') : $application->updated_at->format('M j, Y') }}</span>
                 </div>
+            </div>
 
-                <!-- 3. Requires -->
-                <div class="pt-2 sm:pt-0 sm:px-3">
-                    <span class="text-[10px] font-black uppercase tracking-widest text-[#6E6E73] dark:text-[#8A8F98] block mb-1">REQUIRES</span>
-                    <span class="text-sm sm:text-[15px] font-black text-[#1D1D1F] dark:text-white block truncate" title="{{ $application->platform ?? 'macOS 12.0 or later' }}">
-                        {{ $application->platform ?? 'macOS 12.0' }}
-                    </span>
-                    <span class="text-[11px] text-[#8E8E93] dark:text-[#6B7280] block mt-0.5">or later</span>
+            <!-- 2. Size -->
+            <div class="haxmac-box-container !p-3.5 sm:!p-4 flex items-start gap-3">
+                <div class="w-8 h-8 rounded-[9px] bg-violet-500/12 dark:bg-violet-500/15 text-violet-600 dark:text-violet-400 flex items-center justify-center shrink-0 mt-0.5">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M20.25 6.375c0 2.278-3.694 4.125-8.25 4.125S3.75 8.653 3.75 6.375m16.5 0c0-2.278-3.694-4.125-8.25-4.125S3.75 4.097 3.75 6.375m16.5 0v11.25c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125V6.375"/>
+                    </svg>
                 </div>
-
-                <!-- 4. Architecture -->
-                <div class="pt-2 sm:pt-0 sm:px-3">
-                    <span class="text-[10px] font-black uppercase tracking-widest text-[#6E6E73] dark:text-[#8A8F98] block mb-1">ARCHITECTURE</span>
-                    <span class="text-sm sm:text-[15px] font-black text-[#1D1D1F] dark:text-white block">Universal</span>
-                    <span class="text-[11px] text-[#8E8E93] dark:text-[#6B7280] block mt-0.5">Apple Silicon and Intel</span>
+                <div class="min-w-0">
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-[#6E6E73] dark:text-[#8A8F98] block">Size</span>
+                    <span class="font-heading text-[15px] font-bold text-[#1D1D1F] dark:text-white block truncate mt-0.5">{{ $application->formatted_size }}</span>
+                    <span class="text-[11px] text-[#6E6E73] dark:text-[#8A8F98] block truncate">{{ $sizePackageLabel }}</span>
                 </div>
+            </div>
 
-                <!-- 5. Downloads -->
-                <div class="pt-2 sm:pt-0 sm:px-3 col-span-2 sm:col-span-1">
-                    <span class="text-[10px] font-black uppercase tracking-widest text-[#6E6E73] dark:text-[#8A8F98] block mb-1">DOWNLOADS</span>
-                    <span class="text-sm sm:text-[15px] font-black text-[#1D1D1F] dark:text-white block">{{ $application->formatted_downloads }}</span>
-                    <span class="text-[11px] text-[#8E8E93] dark:text-[#6B7280] block mt-0.5">All time</span>
+            <!-- 3. Requires -->
+            <div class="haxmac-box-container !p-3.5 sm:!p-4 flex items-start gap-3">
+                <div class="w-8 h-8 rounded-[9px] bg-emerald-500/12 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 17.25v1.007a3 3 0 0 1-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0 1 15 18.257V17.25m6-12V15a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 15V5.25A2.25 2.25 0 0 1 5.25 3h13.5A2.25 2.25 0 0 1 21 5.25Z"/>
+                    </svg>
+                </div>
+                <div class="min-w-0">
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-[#6E6E73] dark:text-[#8A8F98] block">Requires</span>
+                    <span class="font-heading text-[15px] font-bold text-[#1D1D1F] dark:text-white block truncate mt-0.5" title="{{ $rawPlatform }}">{{ $requiresShort }}</span>
+                    <span class="text-[11px] text-[#6E6E73] dark:text-[#8A8F98] block truncate">or newer</span>
+                </div>
+            </div>
+
+            <!-- 4. Architecture -->
+            <div class="haxmac-box-container !p-3.5 sm:!p-4 flex items-start gap-3">
+                <div class="w-8 h-8 rounded-[9px] bg-amber-500/12 dark:bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0 mt-0.5">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 3v1.5M4.5 8.25H3m18 0h-1.5M4.5 12H3m18 0h-1.5m-15 3.75H3m18 0h-1.5M8.25 19.5V21M12 3v1.5m0 15V21m3.75-18v1.5m0 15V21m-9-1.5h10.5a2.25 2.25 0 0 0 2.25-2.25V6.75a2.25 2.25 0 0 0-2.25-2.25H6.75A2.25 2.25 0 0 0 4.5 6.75v10.5a2.25 2.25 0 0 0 2.25 2.25Zm.75-12h9v9h-9v-9Z"/>
+                    </svg>
+                </div>
+                <div class="min-w-0">
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-[#6E6E73] dark:text-[#8A8F98] block">Architecture</span>
+                    <span class="font-heading text-[15px] font-bold text-[#1D1D1F] dark:text-white block truncate mt-0.5">{{ $archLabel }}</span>
+                    <span class="text-[11px] text-[#6E6E73] dark:text-[#8A8F98] block truncate">{{ $archSub }}</span>
+                </div>
+            </div>
+
+            <!-- 5. Downloads -->
+            <div class="haxmac-box-container !p-3.5 sm:!p-4 flex items-start gap-3 col-span-2 sm:col-span-1">
+                <div class="w-8 h-8 rounded-[9px] bg-sky-500/12 dark:bg-sky-500/15 text-sky-600 dark:text-sky-400 flex items-center justify-center shrink-0 mt-0.5">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3"/>
+                    </svg>
+                </div>
+                <div class="min-w-0">
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-[#6E6E73] dark:text-[#8A8F98] block">Downloads</span>
+                    <span class="font-heading text-[15px] font-bold text-[#1D1D1F] dark:text-white block truncate mt-0.5">{{ $application->formatted_downloads }}</span>
+                    <span class="text-[11px] text-[#6E6E73] dark:text-[#8A8F98] block truncate">All-time installs</span>
                 </div>
             </div>
         </div>
