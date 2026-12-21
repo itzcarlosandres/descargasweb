@@ -326,54 +326,54 @@
         <!-- 5. Two-Column Main Content & Sidebar Layout -->
         <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_340px] gap-6 sm:gap-8 mb-10">
             <!-- Main Column (Left, ~70%) -->
+            <!-- Main Column (Left, ~70% - Unified Release Sheet) -->
             <div class="space-y-6">
-                <!-- App Description & Features Card (HaxMac exact layout) -->
-                <div class="haxmac-box-container space-y-6">
-                    <div class="text-[14.5px] leading-relaxed text-[#374151] dark:text-[#c0c5cf] space-y-4">
-                        @if(!empty($application->description))
-                            {!! $application->description !!}
-                        @else
-                            <p>{{ $application->name }} is a verified, high-performance software solution for macOS.</p>
-                        @endif
+                <div class="haxmac-box-container">
+                    <div class="detail-sheet-sec">
+                        <h3 class="detail-sheet-title">About {{ $application->name }}</h3>
+                        <div class="text-[14.5px] leading-relaxed text-[#374151] dark:text-[#c0c5cf] space-y-4">
+                            @if(!empty($application->description))
+                                {!! $application->description !!}
+                            @else
+                                <p>{{ $application->name }} is a verified, high-performance software solution for macOS.</p>
+                            @endif
+                        </div>
                     </div>
 
                     @if(!empty($application->features))
-                        <div>
-                            <h3 class="text-base sm:text-[17px] font-bold text-[#1D1D1F] dark:text-white mb-3">Features</h3>
+                        <div class="detail-sheet-sec">
+                            <h3 class="detail-sheet-title">Features</h3>
                             <div class="haxmac-features">
                                 {!! $application->features !!}
                             </div>
                         </div>
                     @endif
-                </div>
 
-                <!-- What's New / Changelog Card -->
-                <div class="haxmac-box-container">
-                    <div class="flex items-center justify-between pb-3 border-b border-black/[0.08] dark:border-white/[0.08] mb-3">
-                        <h3 class="text-base font-bold text-[#1D1D1F] dark:text-white">What's New</h3>
-                        <span class="text-xs text-[#6E6E73] dark:text-[#8A8F98]">{{ $application->updated_at->format('F j, Y') }}</span>
+                    <div class="detail-sheet-sec">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="detail-sheet-title !mb-0">What's New in v{{ $application->version ?? '1.0' }}</h3>
+                            <span class="text-xs text-[#6E6E73] dark:text-[#8A8F98]">{{ $application->updated_at->format('F j, Y') }}</span>
+                        </div>
+                        <div class="text-[13.5px] text-[#374151] dark:text-[#c0c5cf]">
+                            @if(!empty($application->whats_new))
+                                <div class="prose prose-invert max-w-none">{!! $application->whats_new !!}</div>
+                            @else
+                                <p>Release notes were verified and optimized for macOS Sequoia and Apple Silicon.</p>
+                            @endif
+                        </div>
                     </div>
-                    <div class="text-xs sm:text-[13.5px] text-[#6E6E73] dark:text-[#8A8F98]">
-                        <div class="font-bold text-[#1D1D1F] dark:text-white mb-1.5">Version {{ $application->version ?? '1.0' }}</div>
-                        @if(!empty($application->whats_new))
-                            <div class="prose prose-invert max-w-none text-xs sm:text-sm text-[#374151] dark:text-[#c0c5cf]">
-                                {!! $application->whats_new !!}
-                            </div>
-                        @else
-                            <p>Release notes were verified and optimized for macOS Sequoia and Apple Silicon.</p>
-                        @endif
-                    </div>
-                </div>
 
-                <!-- Social Share Bar (Pills style) -->
-                <div class="flex items-center gap-2 flex-wrap text-xs text-[#6E6E73] dark:text-[#8A8F98]">
-                    <span class="font-bold mr-1 text-[#1D1D1F] dark:text-white/80">Share:</span>
-                    <a href="https://www.facebook.com/sharer/sharer.php?u={{ urlencode(url()->current()) }}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-full bg-black/5 dark:bg-white/[0.06] hover:bg-black/10 dark:hover:bg-white/[0.12] text-[#1D1D1F] dark:text-white/90 hover:text-[#0071E3] dark:hover:text-white transition-colors">Facebook</a>
-                    <a href="https://twitter.com/intent/tweet?url={{ urlencode(url()->current()) }}&text={{ urlencode($application->name) }}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-full bg-black/5 dark:bg-white/[0.06] hover:bg-black/10 dark:hover:bg-white/[0.12] text-[#1D1D1F] dark:text-white/90 hover:text-[#0071E3] dark:hover:text-white transition-colors">𝕏</a>
-                    <a href="https://api.whatsapp.com/send?text={{ urlencode($application->name . ' - ' . url()->current()) }}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-full bg-black/5 dark:bg-white/[0.06] hover:bg-black/10 dark:hover:bg-white/[0.12] text-[#1D1D1F] dark:text-white/90 hover:text-[#0071E3] dark:hover:text-white transition-colors">WhatsApp</a>
-                    <a href="https://t.me/share/url?url={{ urlencode(url()->current()) }}&text={{ urlencode($application->name) }}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-full bg-black/5 dark:bg-white/[0.06] hover:bg-black/10 dark:hover:bg-white/[0.12] text-[#1D1D1F] dark:text-white/90 hover:text-[#0071E3] dark:hover:text-white transition-colors">Telegram</a>
-                    <a href="https://reddit.com/submit?url={{ urlencode(url()->current()) }}&title={{ urlencode($application->name) }}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-full bg-black/5 dark:bg-white/[0.06] hover:bg-black/10 dark:hover:bg-white/[0.12] text-[#1D1D1F] dark:text-white/90 hover:text-[#0071E3] dark:hover:text-white transition-colors">Reddit</a>
-                    <button type="button" onclick="navigator.clipboard.writeText('{{ url()->current() }}'); alert('Link copied to clipboard!');" class="px-3.5 py-1.5 rounded-full bg-black/5 dark:bg-white/[0.06] hover:bg-black/10 dark:hover:bg-white/[0.12] text-[#1D1D1F] dark:text-white/90 hover:text-[#0071E3] dark:hover:text-white transition-colors cursor-pointer">Copy link</button>
+                    <div class="detail-sheet-sec flex items-center justify-between flex-wrap gap-2 text-xs text-[#6E6E73] dark:text-[#8A8F98]">
+                        <span class="font-bold text-[#1D1D1F] dark:text-white/80">Share this app</span>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <a href="https://www.facebook.com/sharer/sharer.php?u={{ urlencode(url()->current()) }}" target="_blank" rel="noopener noreferrer" class="px-3 py-1 rounded-full bg-black/5 dark:bg-white/[0.06] hover:text-[#0071E3] transition-colors">Facebook</a>
+                            <a href="https://twitter.com/intent/tweet?url={{ urlencode(url()->current()) }}&text={{ urlencode($application->name) }}" target="_blank" rel="noopener noreferrer" class="px-3 py-1 rounded-full bg-black/5 dark:bg-white/[0.06] hover:text-[#0071E3] transition-colors">𝕏</a>
+                            <a href="https://api.whatsapp.com/send?text={{ urlencode($application->name . ' - ' . url()->current()) }}" target="_blank" rel="noopener noreferrer" class="px-3 py-1 rounded-full bg-black/5 dark:bg-white/[0.06] hover:text-[#0071E3] transition-colors">WhatsApp</a>
+                            <a href="https://t.me/share/url?url={{ urlencode(url()->current()) }}&text={{ urlencode($application->name) }}" target="_blank" rel="noopener noreferrer" class="px-3 py-1 rounded-full bg-black/5 dark:bg-white/[0.06] hover:text-[#0071E3] transition-colors">Telegram</a>
+                            <a href="https://reddit.com/submit?url={{ urlencode(url()->current()) }}&title={{ urlencode($application->name) }}" target="_blank" rel="noopener noreferrer" class="px-3 py-1 rounded-full bg-black/5 dark:bg-white/[0.06] hover:text-[#0071E3] transition-colors">Reddit</a>
+                            <button type="button" onclick="navigator.clipboard.writeText('{{ url()->current() }}'); alert('Link copied to clipboard!');" class="px-3 py-1 rounded-full bg-black/5 dark:bg-white/[0.06] hover:text-[#0071E3] transition-colors cursor-pointer">Copy link</button>
+                        </div>
+                    </div>
                 </div>
             </div>
 

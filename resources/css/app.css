@@ -3036,6 +3036,26 @@ html:not(.dark) .header-bar .icon-pill-btn:hover {
     background: var(--color-card-hover, #f8fafc);
 }
 
+/* Unified Apple App Store Release Sheet (app-detail) */
+.detail-sheet-sec {
+    padding: 18px 0;
+    border-bottom: 1px solid var(--color-border-soft, rgba(128, 128, 128, 0.14));
+}
+.detail-sheet-sec:first-child {
+    padding-top: 0;
+}
+.detail-sheet-sec:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+.detail-sheet-title {
+    font-family: var(--font-heading);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--color-text, #1d1d1f);
+    margin-bottom: 10px;
+}
+
 
 
 
