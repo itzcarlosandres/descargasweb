@@ -94,7 +94,7 @@
         @if(!empty($newAndUpdated) && $newAndUpdated->isNotEmpty())
         <section class="mb-10" aria-label="New & Updated applications">
             <div class="flex items-center justify-between mb-3.5 px-1">
-                <h2 class="text-[19px] font-bold text-[#1D1D1F] dark:text-white tracking-tight">
+                <h2 class="font-heading text-[19px] font-bold text-[#1D1D1F] dark:text-white tracking-tight">
                     New &amp; Updated
                 </h2>
                 <a href="{{ route('new') }}" class="text-[13px] font-semibold text-[#0071E3] dark:text-sky-400 hover:text-[#0077ED] dark:hover:text-sky-300 transition-colors flex items-center gap-1">
@@ -118,7 +118,7 @@
         @if(!empty($popularWeek) && $popularWeek->isNotEmpty())
         <section class="mb-10" aria-label="Popular this week leaderboard">
             <div class="flex items-center justify-between mb-3.5 px-1">
-                <h2 class="text-[19px] font-bold text-[#1D1D1F] dark:text-white tracking-tight">
+                <h2 class="font-heading text-[19px] font-bold text-[#1D1D1F] dark:text-white tracking-tight">
                     Popular this week
                 </h2>
                 <a href="{{ route('popular') }}" class="text-[13px] font-semibold text-[#0071E3] dark:text-sky-400 hover:text-[#0077ED] dark:hover:text-sky-300 transition-colors flex items-center gap-1">
@@ -140,22 +140,14 @@
 
         <!-- Catalog Exploration (Newly Added Applications & Pagination) -->
         <div class="space-y-4 mb-8 pt-2 border-t border-[#E5E7EB] dark:border-[#1e222d]">
-            <div class="flex items-center justify-between mb-1 pt-4">
-                <div class="flex items-center gap-2">
-                    <span class="w-2.5 h-2.5 rounded-[3px] bg-primary inline-block"></span>
-                    <h2 class="font-heading text-xs font-bold text-[#1C1814] dark:text-white tracking-wider uppercase">Catalog Releases</h2>
-                </div>
-                <div class="flex items-center gap-3">
-                    <span class="text-[11px] text-[#7E776F] dark:text-[#8C847A] font-medium hidden sm:inline-block">
-                        Complete verified catalog
-                    </span>
-                    <a href="{{ route('new') }}" class="text-[11px] font-semibold text-[#7E776F] dark:text-[#8C847A] hover:text-primary transition-colors flex items-center gap-1">
-                        <span>View All</span>
-                        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
-                        </svg>
-                    </a>
-                </div>
+            <div class="flex items-center justify-between mb-3.5 px-1 pt-4">
+                <h2 class="font-heading text-[19px] font-bold text-[#1D1D1F] dark:text-white tracking-tight">
+                    Catalog Releases
+                </h2>
+                <a href="{{ route('new') }}" class="text-[13px] font-semibold text-[#0071E3] dark:text-sky-400 hover:text-[#0077ED] dark:hover:text-sky-300 transition-colors flex items-center gap-1">
+                    <span>See all</span>
+                    <span class="text-xs">&rsaquo;</span>
+                </a>
             </div>
 
             <div class="haxmac-box-container">
@@ -173,22 +165,14 @@
         <!-- Recently Updated Section (Debajo de Latest Releases) -->
         @if(!empty($recentlyUpdated) && $recentlyUpdated->isNotEmpty())
         <div class="space-y-4 pt-2">
-            <div class="flex items-center justify-between mb-1">
-                <div class="flex items-center gap-2">
-                    <span class="w-2.5 h-2.5 rounded-[3px] bg-[#30D158] inline-block shadow-sm shadow-[#30D158]/50"></span>
-                    <h2 class="font-heading text-xs font-bold text-[#1C1814] dark:text-white tracking-wider uppercase">Recently Updated</h2>
-                </div>
-                <div class="flex items-center gap-3">
-                    <span class="text-[11px] text-[#7E776F] dark:text-[#8C847A] font-medium hidden sm:inline-block">
-                        Latest versions &amp; patches
-                    </span>
-                    <a href="{{ route('updated') }}" class="text-[11px] font-semibold text-[#7E776F] dark:text-[#8C847A] hover:text-[#30D158] transition-colors flex items-center gap-1">
-                        <span>View All Updated</span>
-                        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
-                        </svg>
-                    </a>
-                </div>
+            <div class="flex items-center justify-between mb-3.5 px-1">
+                <h2 class="font-heading text-[19px] font-bold text-[#1D1D1F] dark:text-white tracking-tight">
+                    Recently Updated
+                </h2>
+                <a href="{{ route('updated') }}" class="text-[13px] font-semibold text-[#0071E3] dark:text-sky-400 hover:text-[#0077ED] dark:hover:text-sky-300 transition-colors flex items-center gap-1">
+                    <span>See all</span>
+                    <span class="text-xs">&rsaquo;</span>
+                </a>
             </div>
 
             <div class="haxmac-box-container">
